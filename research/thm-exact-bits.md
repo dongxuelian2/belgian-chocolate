@@ -1,7 +1,7 @@
 ---
 id: T-EXACT-BITS
 status: proved
-statement: "At cap n the exact threshold and a relaxed extremizer can be selected in 2^O(n) bit operations, with exp(O(n^(767/768) log n)) candidate trees. For width 2^(−p) the latter bound times poly(n,p) suffices, or independently poly(log(n+1)) exp(O(p⁴)). One tree to p bits costs poly(n,p)."
+statement: "At cap n the exact threshold and a relaxed extremizer can be selected in 2^O(n) bit operations, with exp(O(n^(767/768) log n)) candidate trees. For width 2^(−p) the latter bound times poly(n,p) suffices, or independently poly(log(n+1)) exp(O(p³)). One tree to p bits costs poly(n,p)."
 requires: [T-FIXED, T-POWER, T-PROFILE, T-TREE-BITS, L-TREE-SEPARATION, L-SPLIT-UPPER, T-COMMON, T-ODD-EQUALITY]
 ---
 
@@ -48,7 +48,7 @@ the smaller of the bounds
 
 $$
 C_n\operatorname{poly}(n,p),\qquad
-\operatorname{poly}(\log(n+1))\exp(O(p^4))
+\operatorname{poly}(\log(n+1))\exp(O(p^3))
 $$
 
 up to a constant factor, increasing $p$ to at least 16 when

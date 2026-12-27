@@ -16,6 +16,9 @@ EXTENDED = {
     "early": "check_early.py",
     "twenty-one": "check_twenty_one.py",
     "parity": "check_parity.py",
+    "native": "check_native.py",
+    "even": "check_even.py",
+    "mirror": "check_mirror.py",
     "uniform": "check_uniform.py",
 }
 
@@ -29,7 +32,8 @@ def main():
         if target in ("all", name) or (target == "check" and name in CHECKS):
             if target == "all":
                 print(f"Running {name}", flush=True)
-            subprocess.run([sys.executable, str(ROOT / "scripts" / script)], cwd=ROOT, check=True)
+            cmd = [sys.executable, str(ROOT / "scripts" / script)]
+            subprocess.run(cmd, cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

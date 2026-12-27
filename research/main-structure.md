@@ -26,13 +26,17 @@ The [eventual plateau](thm-odd-plateau.md) and its
 [equality cases](thm-odd-equality.md) also have independent
 analytic proofs.
 
-Uniqueness of the ordered winner holds [through 86](thm-chain-ties.md)
+Uniqueness of the ordered winner holds [through 4096](thm-even-range.md)
 and, for every $\eta>0$, at [a further $\Omega_\eta(M^{3/4-\eta})$ sizes](thm-periodic-orders.md)
 $m$ in every sufficiently large interval $[M,2M]$.
 Every size reached by a maximizing price for squared height
 has [a single winner with a gap](lem-price-gap.md). A
 [positive proportion](thm-skipped-orders.md) of sizes is
 missed by all such prices.
+At large sizes all possible disagreements lie on the same
+[limiting split boundary](thm-split-threshold.md). It depends
+on the ratio of the parent denominators as well as the location
+and size of the split. It leaves the choice at the boundary open.
 
 ## Proof Routes
 
@@ -68,7 +72,19 @@ For even caps through twenty the
 [computer-assisted comparison](thm-even-twenty.md) gives a unique
 maximizing tree. The [next comparison](thm-twenty-one.md) gives
 uniqueness at twenty-two. A [split chain](thm-chain-ties.md)
-extends uniqueness through 86. The two smaller calculations use a [relative error test](lem-tree-box.md)
+extends uniqueness through 86. [Charging a split after specified
+omissions](lem-conditional-charges.md) extends the comparison
+[through 4096](thm-even-range.md), including 112 steps where
+the new winner drops at least one previous split. A
+[fixed set of 1860 splits](lem-forced-prefix.md) occurs in
+every winning tree from cap 4096 onward.
+This includes a reference tree on which the
+[range of possible tips](lem-tip-span.md) and the
+[payoff on a reflected slit](lem-reflected-bank.md)
+can be bounded explicitly. As a result, [every winner at
+every even order](thm-sorted-halves.md) contains the reflection
+of every one of its left splits on the right.
+The two smaller calculations use a [relative error test](lem-tree-box.md)
 for each candidate. The [smaller cases](thm-ten-twelve.md) also
 have explicit [tables of centers](index-tree-boxes.md).
 The [improvements at twelve and twenty](con-improvements.md)
@@ -162,6 +178,11 @@ For uniqueness beyond the table, there are four further routes.
   Its curvature controls [simultaneous transitions](lem-curved-clocks.md).
   The [paired rounding calculation](lem-paired-walls.md)
   also gives the [lower bound on skipped sizes](thm-skipped-orders.md).
+  A separate [comparison on a common local grid](lem-aligned-rows.md)
+  gives a [continuous threshold for individual splits](thm-split-threshold.md).
+  Its values at rational ratios are given by
+  [periodic switches](lem-periodic-splits.md), including
+  explicit formulas for the first two.
 - Within a single tree, [polarization](lem-fan-polarization.md)
   orders [successive side trees after reflection](thm-fan-order.md).
   For two trees use [translation](lem-fan-shift.md) for
@@ -178,6 +199,15 @@ For uniqueness beyond the table, there are four further routes.
   Comparing the [fields at reflected points](lem-mirror-fields.md)
   gives [inclusion of the reflected left half in the right](thm-mirror-order.md)
   with a surplus of $\Omega(m)$ right splits for large $m$.
+  For exact winners at all sufficiently large sizes the
+  [same ordering at every fork](thm-reflection-order.md)
+  gives the allocation of incident splits at **all** denominators.
+  The argument uses [integral circle reflections](lem-farey-reflection.md),
+  [small circles](lem-small-circles.md) and the
+  [comparison at a fixed circle](lem-fixed-circle.md).
+  Equivalently the [turn words](lem-turn-words.md) are closed
+  under replacing $1$ by $0$, deleting $0$ and replacing
+  $010$ by $11$. The side trees are nested in both orientations.
 - [Move the center](lem-tree-germs.md). A permutation
   argument and [separation of jets](lem-jet-separation.md)
   control the [exceptional set](thm-center-exceptions.md).
@@ -193,10 +223,19 @@ For uniqueness beyond the table, there are four further routes.
   alternating pattern there is impossible even for
   [sufficiently close competitors](thm-four-gap.md). More generally
   [the highest and lowest prefix differences](thm-prefix-return.md)
-  each occur just once around the cycle of exclusive splits.
+  each occur just once around the cycle of exclusive splits. A
+  repeated extremum costs a power of the size by the
+  [distances between opposite turns](lem-rival-distance.md).
   This [limits the number of ties](lem-prefix-rank.md) and gives
   [a unique nearby crossing](thm-prefix-crossing.md) when
-  the sorted lists are coordinatewise ordered. The stronger
+  the sorted lists are coordinatewise ordered.
+  At the two extremal gaps the
+  [common marked roots](thm-cyclic-marks.md) move in opposite
+  directions. At an exterior extremum the comparison orders the
+  gains at every positive argument. The [ratio of two opening
+  derivatives](thm-global-crossing.md) extends the single crossing
+  to the entire center interval for ordered winners, including
+  interlaced changes. The stronger
   [quasipolynomial bound on all ties](thm-quasi-search.md)
   follows from a [separate interaction comparison](lem-independent-changes.md).
 
@@ -210,9 +249,12 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-At a skipped size, can the single crossing for two separated
-difference sets occur **at zero** for two winners? Even one
-removed and one added split gives this question. The cyclic criterion
+Beyond 4096, at a skipped size, can the single crossing for two ordered
+lists occur **at zero** for two winners? Even one exchange of
+splits incomparable by the reflection rules gives this question.
+At large sizes both splits must be in the same shrinking band
+of [normalized costs](thm-split-threshold.md).
+The cyclic criterion
 still permits even the two consecutive positive and two consecutive
 negative steps of $++--$. The [failure of greedy refinement](fail-greedy.md)
 precludes assuming a nested sequence of winners.

@@ -1,7 +1,7 @@
 ---
 id: T-CENTER-SEARCH
 status: proved
-statement: "In exp(O(log⁶(m+1))) bit time one can list a single family of m-leaf trees containing every maximizer of the moved height for every real center −1<x<1, even every tree within m⁻⁴ of the maximum at some center. For a rational center, one listed height to p bits costs poly(m,p,input length) bit operations."
+statement: "In exp(O(log⁵(m+1))) bit time one can list a single family of m-leaf trees containing every maximizer of the moved height for every real center −1<x<1, even every tree within m⁻⁴ of the maximum at some center. For a rational center, one listed height to p bits costs poly(m,p,input length) bit operations."
 requires: [T-CENTER-UNIFORM, L-INDEPENDENT-CHANGES, L-PATH-COUNT, L-CONSTRAINED-PROFILE, T-QUASI-SEARCH, L-INCLUSION, L-SPLIT-UPPER, L-TREE-GERMS, T-PROFILE, L-CYLINDER, L-HARMONIC-BITS, T-TREE-BITS, L-EVALUATE]
 ---
 
@@ -106,7 +106,7 @@ in the statement now follow by the triangle inequality:
 any tree within $m^{-4}$ at any center is within $v$ at
 a grid point. The grid size is polynomial in $m$. Taking
 the union and removing duplicates still takes
-$\exp(O(\log^6(m+1)))$ bit operations. One can instead
+$\exp(O(\log^5(m+1)))$ bit operations. One can instead
 stream with duplicate tests by rerunning the earlier lists,
 using polynomial working space.
 

@@ -81,12 +81,84 @@ PASS angular bounds 704 15234 13222 47993831739 11
 PASS all odd caps from 87
 ~~~
 
-The [floating iteration](../scripts/height_seed.hpp) finds
-centers and two columns. The [native test](../scripts/height_boxes.cpp)
-uses only ball enclosures for the [contraction and inverse
-bounds](../research/lem-structured-box.md). Candidate selection
-and the final angular inequalities use integer arithmetic.
+The [mixed precision iteration](../scripts/height_mixed.hpp)
+finds centers and two columns with the
+[structured solver](../scripts/height_seed.hpp). The
+[native test](../scripts/height_boxes.cpp) verifies the
+[contraction and inverse bounds](../research/lem-structured-box.md)
+with [integer error bounds](../research/lem-integer-box.md)
+in the pair loop and Arb enclosures in each row. Candidate
+selection and the final angular inequalities use integer arithmetic.
 The program does not read previous outputs or local search data.
+
+Run `.venv/bin/python run.py native` for a
+[cross-check](../scripts/check_native.py) of all output intervals
+on 66 trees through 512 vertices, plus two malformed inputs.
+This is a regression test. The proof of the error bounds is
+independent of the sample. Set `CHOCOLATE_REFERENCE=1` for the
+`even` or `uniform` command to use binary128 refinement and
+direct Arb evaluation of all pairs instead.
+
+## Even winners through 4096
+
+With the same compiler and packages run
+`.venv/bin/python run.py even` for the
+[comparison from 88 through 4096](../research/thm-even-range.md).
+This checks the [2600 initial splits](../scripts/even_chain.txt),
+recomputes the rest of the size-7000 list, bounds the height
+ceiling and certifies 4039 prefixes. The [program](../scripts/check_even.py) then bounds
+all competitors using [conditional charges](../research/lem-conditional-charges.md).
+Expect the following lines after the prefix checks.
+
+~~~text
+forced prefix 1860 7220951907 7090360092 130591815
+conditional increments 275 394 705
+components 2341 158 10 outside charge 5750397268
+tree comparisons 650 402 2455 43
+closest gap 1224 468236 468806 19/35 4/35 (12706927640058266, 12706927640058551) (12706927639589745, 12706927639590030)
+closest gap 3152 7023 7594 76/87 15/56 (12733332575336871, 12733332575337157) (12733332575329563, 12733332575329848)
+nonnested steps 112 (164, 1) (1138, 3)
+integral reflections 2048 2047 27933
+turn words 2047 242 9102
+PASS unique even winners 88 4096 2005
+~~~
+
+[The circle test](../scripts/reflection_order.py) covers the
+2048 winning sets, 2047 distinct selected splits and 27933
+implications between paired splits. It separately checks 9102
+implications under the [three rules](../research/lem-turn-words.md)
+for the 2047 split addresses, of maximum length 242.
+The output `build/even-winners.tsv` gives the cap, lower and
+upper endpoints of the winning log height, the upper bound on
+all other log heights, and the deleted and inserted mediants
+relative to the previous winner. A dash denotes the empty set.
+All three height columns use $10^{-16}$ as the unit for
+$g=\log(\alpha/\sqrt3)$. Start with the first 42 entries of
+[the earlier list](../scripts/split_chain.txt) at cap 86.
+The even and high odd comparisons each build and certify
+their own ordered list.
+
+## Reflection at every order
+
+With the same dependencies run
+`.venv/bin/python run.py mirror` for the
+[reference comparison](../scripts/check_mirror.py).
+It certifies two trees, with 512 and 4039 splits, checks the
+[upper tail and radial turn](../research/lem-tip-span.md),
+and follows the central inverse on the
+[reflected radius](../research/lem-reflected-bank.md).
+
+~~~text
+PASS reference ceiling 52426 finite prices
+PASS reference turn, value and pole 98
+PASS seam continuation 641 disks and 601 lower bounds
+~~~
+
+The [sorting theorem](../research/thm-sorted-halves.md) also
+uses the earlier winners and the forced prefix from the
+`even` check.
+
+## Complete replay
 
 Run **all** checks, including the independent 21/22 replay,
 from a clean checkout with the same dependencies by using

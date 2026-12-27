@@ -40,39 +40,7 @@ template<class R> struct Row {
 // Gaussian elimination of a diagonally symmetrizable matrix with a
 // rank-two commutator. A simultaneous permutation keeps each pivot real.
 template<class R>
-bool solve(int n, const R *x, R t, R lp, const int *c, const int *m,
-           R *u, R *v, R *f, R &err) {
-    vector<Row<R>> w(n);
-    vector<Product<R>> pos(n), neg(n);
-    for (int i = 0; i < n; ++i) {
-        R h = x[i]*x[i] + t, a = sign_table[c[i]][0], b = sign_table[c[i]][1];
-        w[i] = {x[i], a, b, R(m[i]), b*2*x[i]/h, a, b, a*lp + b*logarithm(h), i};
-    }
-    for (int i = 0; i < n; ++i) for (int j = 0; j < i; ++j) {
-        int e = sign_table[c[i]][c[j]];
-        if (!e) continue;
-        R gap = x[j] - x[i], g = e/gap;
-        w[i].diag -= m[j]*g;
-        w[j].diag -= m[i]*g;
-        if constexpr (std::is_same_v<R, double>) {
-            g = e*logarithm(gap);
-            w[i].f += m[j]*g;
-            w[j].f -= m[i]*g;
-        } else {
-            (e > 0 ? pos[i] : neg[i]).multiply(gap, m[j]);
-            (e > 0 ? neg[j] : pos[j]).multiply(gap, m[i]);
-        }
-    }
-    err = 0;
-    for (int i = 0; i < n; ++i) {
-        if constexpr (!std::is_same_v<R, double>) {
-            w[i].f += logarithm(pos[i].value / neg[i].value)
-                      + (pos[i].exponent-neg[i].exponent)*logarithm(R(2));
-        }
-        w[i].f = -w[i].f;
-        if (!(magnitude(w[i].f) < 1.e8)) return false;
-        err = std::max(err, magnitude(w[i].f));
-    }
+bool factor(int n, vector<Row<R>>& w, R *u, R *v, R *f) {
     for (int k = 0; k < n; ++k) {
         int pivot = k;
         for (int j = k+1; j < n; ++j)
@@ -113,6 +81,43 @@ bool solve(int n, const R *x, R t, R lp, const int *c, const int *m,
         f[p.index] = p.f = (p.f-y)/p.diag;
     }
     return true;
+}
+
+template<class R>
+bool solve(int n, const R *x, R t, R lp, const int *c, const int *m,
+           R *u, R *v, R *f, R &err) {
+    vector<Row<R>> w(n);
+    vector<Product<R>> pos(n), neg(n);
+    for (int i = 0; i < n; ++i) {
+        R h = x[i]*x[i] + t, a = sign_table[c[i]][0], b = sign_table[c[i]][1];
+        w[i] = {x[i], a, b, R(m[i]), b*2*x[i]/h, a, b, a*lp + b*logarithm(h), i};
+    }
+    for (int i = 0; i < n; ++i) for (int j = 0; j < i; ++j) {
+        int e = sign_table[c[i]][c[j]];
+        if (!e) continue;
+        R gap = x[j] - x[i], g = e/gap;
+        w[i].diag -= m[j]*g;
+        w[j].diag -= m[i]*g;
+        if constexpr (std::is_same_v<R, double>) {
+            g = e*logarithm(gap);
+            w[i].f += m[j]*g;
+            w[j].f -= m[i]*g;
+        } else {
+            (e > 0 ? pos[i] : neg[i]).multiply(gap, m[j]);
+            (e > 0 ? neg[j] : pos[j]).multiply(gap, m[i]);
+        }
+    }
+    err = 0;
+    for (int i = 0; i < n; ++i) {
+        if constexpr (!std::is_same_v<R, double>) {
+            w[i].f += logarithm(pos[i].value / neg[i].value)
+                      + (pos[i].exponent-neg[i].exponent)*logarithm(R(2));
+        }
+        w[i].f = -w[i].f;
+        if (!(magnitude(w[i].f) < 1.e8)) return false;
+        err = std::max(err, magnitude(w[i].f));
+    }
+    return factor(n,w,u,v,f);
 }
 
 template<class R>

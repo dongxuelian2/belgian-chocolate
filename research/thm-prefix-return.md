@@ -1,8 +1,8 @@
 ---
 id: T-PREFIX-RETURN
 status: proved
-statement: "For two distinct m-leaf winners read the exclusive splits in cyclic mediant order, with signs + and −. The cumulative sum attains its minimum exactly once around the cycle, and its maximum exactly once. The same holds for all sufficiently large m for any two size-m trees within m⁻⁸ of optimal squared height."
-requires: [T-FOUR-BLOCKS, T-FOUR-GAP, L-TURN-MONGE, L-SPACED-TURNS, L-CROSSING-GAP, T-INCREMENT, T-OPTIMAL-MESH, T-TREE]
+statement: "For two distinct m-leaf winners read the exclusive splits in cyclic mediant order, with signs + and −. The cumulative sum attains its minimum exactly once around the cycle, and its maximum exactly once. For large m a repeated extremum with h exclusive splits on either side forces at least one squared height loss ≫η m^(−7−η) max(m^(118/255),h m^(8/51)) for every η>0."
+requires: [T-FOUR-BLOCKS, T-FOUR-GAP, L-TURN-MONGE, L-SPACED-TURNS, L-CROSSING-GAP, T-INCREMENT, T-OPTIMAL-MESH, T-TREE, L-RIVAL-DISTANCE]
 ---
 
 # Unique highest and lowest cumulative differences around the circle
@@ -33,7 +33,8 @@ large $m$ at least one of the two trees has log height
 $\gg m^{-7}$ **below** the maximum, with an absolute
 implied constant. As $G=\alpha^2$ is bounded below by a
 positive constant, this includes the stated neighborhood
-in squared height. In terms of sorted lists of all split
+in squared height. A [stronger bound](#using-every-return)
+also accounts for the number of changes. In terms of sorted lists of all split
 positions starting at the same place, nonnegative prefixes
 mean that the first list is coordinatewise at most the
 second one.
@@ -341,3 +342,69 @@ $c_4m^{-7}\le C_5\epsilon$, as asserted.
 The result allows a strictly positive excursion, for instance
 the word $++--$. The word $+--+$ is also allowed. A comparison at the prescribed
 center is still needed for such patterns.
+
+## Using every return
+
+Here is a refinement with the actual distances between opposite
+steps. Write $h$ for the number of exclusive splits on either
+side. Suppose the minimum repeats. For each $\eta>0$ we have
+$$
+  G_m-\min(G(P),G(Q))
+      \gg_\eta m^{-7-\eta}\max\{m^{118/255},h m^{8/51}\}.      \tag{5}
+$$
+Exchange $P,Q$ if the maximum repeats. We can assume the
+left side is at most $m^{-3}$ since $h\le m$. Up to (4)
+the proof above still applies. It uses only that the loss is
+$o(m^{-2})$ for the mesh bounds, the comparison with smaller
+sizes and the trimming of steps. In particular $|W|\ll\epsilon$
+on the entire path.
+
+For each minus step $i$ and plus step $j$ take $\rho_{ij}$ of
+[L-RIVAL-DISTANCE](lem-rival-distance.md), interchanging its
+tree names. Put $r_i=\min_j\rho_{ij}$ and $U=\sum_{i,j}\rho_{ij}^{-2}$.
+Split the word at **every** minimum into successive nonempty
+excursions, cyclically numbered $1,\ldots,p$ with $p\ge2$.
+Use the orders of the steps specified above inside each
+changed leaf, fixed once around the cycle. For excursion $\nu$
+let $S_\nu$ be the sum of $r_i$ over its minus steps and
+$i_\nu$ its first opening step.
+
+Begin the proof at excursion $\nu$. The first part is exactly
+this excursion and the first $D$ step is $i_{\nu+1}$.
+During an opening step $i$ on the left and this first $D$
+step on the right, the cyclic kernel in (2) is at least
+$$
+                          c\,r_i r_{i_{\nu+1}} .
+$$
+Indeed the two within-pair distances have these lower bounds
+by L-RIVAL-DISTANCE, uniformly over the closing steps. The
+one-distance bound in a wrapping case suffices as well since
+all $r_i$ are bounded above.
+
+The constant-height portion on the right has integrated
+opening gain $\gg m^{-2}$ on this first $D$ step. The full
+step gains at least this much with all $C$ absent, and the
+initial trim costs only $O(\epsilon)$ in actual gain. Each
+step $i$ on the left likewise has $\int V(b)\,db\gg m^{-2}$
+over the portion used. At most the end of its last step
+can be omitted, costing at most $\epsilon$ in $F$, hence
+also in the gain with all other changes absent. Thus, as
+in (4), on step $i$ we have
+$$
+ W'\le\lambda(b)|W|-c' m^{-2}r_i r_{i_{\nu+1}} V(b).
+$$
+Integrating as before yields
+$\epsilon\gg m^{-4} S_\nu r_{i_{\nu+1}}$ for every $\nu$,
+with uniform constants.
+
+The first openings are distinct. Hence
+$$
+ \frac{h^{3/2}}{\sqrt U}
+ \le \sum_\nu S_\nu
+ \le \max_\nu(S_\nu r_{i_{\nu+1}})\sum_\nu r_{i_\nu}^{-1}
+ \le \max_\nu(S_\nu r_{i_{\nu+1}})\sqrt{h U}.
+$$
+The outer inequalities use Cauchy–Schwarz as in
+[the distance sums](lem-rival-distance.md#sums-for-a-whole-path).
+Consequently $\epsilon\gg m^{-4}h/U$. The two bounds on
+$U$ there and the positive lower bound on $G$ prove (5).

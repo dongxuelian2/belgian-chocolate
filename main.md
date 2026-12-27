@@ -16,7 +16,7 @@ of the results and the next checks.
 | Target | Result | Further question |
 |---|---|---|
 | [All fixed orders](research/main-fixed-order.md) | [One selector for both parities](research/thm-common-selector.md), [quasipolynomial enumeration](research/thm-quasi-search.md) and [a quasipolynomial bit algorithm for an isolated solution](research/thm-bit-selector.md) | Can one print a winning tree in subexponential bit time including [integer signs](research/thm-tree-circuits.md)? |
-| [Charles–Boston configurations](research/main-structure.md) | [The even factor family](research/conj-configuration.md), [the four exceptional odd caps](research/thm-exceptional-odd.md) and [unique winners on many sizes](research/thm-periodic-orders.md) | Is the maximizing ordered tree unique also at every [skipped size](research/thm-skipped-orders.md)? |
+| [Charles–Boston configurations](research/main-structure.md) | [The even factor family](research/conj-configuration.md), [the four exceptional odd caps](research/thm-exceptional-odd.md) and [unique even winners through 4096](research/thm-even-range.md) | Is the maximizing ordered tree unique also at every larger [skipped size](research/thm-skipped-orders.md)? |
 | [Order six](research/main-six.md) | [Exact lower](research/con-order-six.md) and [upper](research/conj-six.md) bounds for the full class and a [linear distance bound](research/thm-linear-stability.md) | What is the sharp constant for the distance to the two limits? |
 | [Order versus accuracy](research/main-asymptotic.md) | [Two-term expansion and inverse](research/thm-second-term.md), [sign of the correction](research/lem-second-sign.md) and [adjacent increments with an error bound](research/thm-local-price.md) | What happens at scale $n^{-3/2}$? |
 
@@ -43,11 +43,17 @@ of the results and the next checks.
   For the correction read the [finite part](research/thm-farey-second.md),
   [physical price expansion](research/thm-price-second.md) and
   [proof at fixed order](research/thm-second-term.md).
-- For uniqueness, see the [price gap](research/lem-price-gap.md),
+- For uniqueness, the [conditional split bounds](research/lem-conditional-charges.md)
+  give a [consecutive range](research/thm-even-range.md) even after
+  the first failure of greedy refinement. At large orders see the
+  [price gap](research/lem-price-gap.md),
   [periodic count](research/thm-periodic-orders.md),
   [incident splits](research/thm-incident-order.md),
-  [reflection](research/thm-mirror-order.md) and
-  [cyclic comparison](research/thm-prefix-return.md).
+  [reflection at every fork](research/thm-reflection-order.md),
+  [the limiting cost of an individual split](research/thm-split-threshold.md),
+  [cyclic comparison](research/thm-prefix-return.md),
+  [common roots](research/thm-cyclic-marks.md) and
+  [crossings for ordered lists](research/thm-global-crossing.md).
 - For the [reported configurations](research/index-candidates.md),
   distinguish the multiplicity lists, actual witnesses and optimality.
   At cap twenty the [worked example](research/con-twenty.md) and

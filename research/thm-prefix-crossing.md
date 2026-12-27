@@ -17,6 +17,10 @@ the list for $P$. Equivalently every prefix has at least as
 many $Q$ as $P$ splits. This allows interlaced exclusive
 sets, for instance $+++--+--$ with $+$ for $Q$.
 
+The [global crossing theorem](thm-global-crossing.md)
+extends this comparison by following the same path at all
+other centers, including centers where neither tree is best.
+
 ## At any common maximum
 
 Suppose both heights at a fixed $-1<x<1$ are maximal at

@@ -28,19 +28,19 @@ additional support point in each row. Common entries, roots
 at zero, missing degrees and both gain signs are covered.
 
 Below $0<\gamma<8/51$ is fixed and
-$C(n)=\exp(O(\log^6(n+1)))$ denotes a bit bound,
+$C(n)=\exp(O(\log^5(n+1)))$ denotes a bit bound,
 with constants allowed to vary between uses.
 
 | Requested output | Bound |
 |---|---|
 | Exact description at any cap | [One polynomial system](thm-common-selector.md#size-and-interpretation) with $O(n^2)$ arithmetic gates and no pattern list |
 | Additive error $O(n^{-2-\gamma})$ | [Polynomial bit time in $n$](thm-price-defect.md), including a tree |
-| Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations |
+| Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^3))$ bit operations |
 | One tree and its normalized controller to $p$ bits | [Polynomial bit time in $n,p$](thm-tree-bits.md) |
 | Certified width $2^{-p}$ at high precision | [Quasipolynomial enumeration](thm-quasi-search.md) in $C(n)\operatorname{poly}(n,p)$ bit time |
 | All winning trees, possibly with extra candidates | [Quasipolynomial enumeration](thm-quasi-search.md) in $C(n)$ bit time and polynomial space |
 | Exact threshold, normalized extremizer, first winning tree and tie count as coordinates of a unique isolated solution | [One nonsingular quadratic system in a rational box](thm-bit-selector.md) in $C(n)$ bit time |
-| Winning tree as ordinary bits and a uniqueness test | $C(n)$ bit time plus [at most $O(\log^6(n+1))$ nonadaptive integer-circuit signs](thm-bit-selector.md#rational-approximation-to-a-discrete-test) |
+| Winning tree as ordinary bits and a uniqueness test | $C(n)$ bit time plus [at most $O(\log^5(n+1))$ nonadaptive integer-circuit signs](thm-bit-selector.md#rational-approximation-to-a-discrete-test) |
 | Winning tree as ordinary bits, including sign costs | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$, also achievable in [polynomial space](thm-circuit-search.md#polynomial-space-and-singly-exponential-bit-time) |
 
 For every $\eta>0$, a [polynomial bit algorithm](thm-periodic-orders.md)
@@ -63,7 +63,9 @@ quantifier elimination.
    [parity selector](thm-common-selector.md) directly or the
    [colored polygon](thm-tree-factors.md) at even orders.
 2. The [threshold table](index-thresholds.md) identifies
-   the even winners through 86. For any larger order one
+   the even winners through 86. The
+   [conditional split comparison](thm-even-range.md) gives
+   the next 2005 winners through 4096. For any larger order one
    needs only the even cap $2\lfloor n/2\rfloor$.
    The [height gap and angle bounds](thm-high-ties.md)
    exclude all primitive odd maxima. The independent

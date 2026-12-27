@@ -142,9 +142,9 @@ analytic proofs independent of the finite certificates.
 ## Open question · Printing the exact winning tree
 
 The [exact selector](../research/thm-bit-selector.md)
-takes $\exp(O(\log^6(n+1)))$ bit operations for a single
+takes $\exp(O(\log^5(n+1)))$ bit operations for a single
 isolated real solution representing all outputs. To print the tree
-as ordinary bits the same work suffices up to $O(\log^6(n+1))$
+as ordinary bits the same work suffices up to $O(\log^5(n+1))$
 nonadaptive integer signs. Their bit cost still leaves a general
 bound of $2^{O(n)}$ in polynomial working space.
 
@@ -166,14 +166,47 @@ give this pairwise bound.
 
 ## Open question · Uniqueness at a prescribed even cap
 
-The first cap beyond the consecutive certificates is 88. For
-large $m$ consider two trees with $G\ge G_m-m^{-3}$.
+The [consecutive certificates](../research/thm-even-range.md)
+now reach 4096. The next even cap is 4098. To extend this check
+use the [conditional charges](../research/lem-conditional-charges.md)
+and recheck the upper bound for every split outside the list.
+The closest comparison in the range from 88 to 4096 exchanges
+$15/56$ and $76/87$ at 3152.
+At every cap $2m\ge4096$ keep the
+[compulsory prefix](../research/lem-forced-prefix.md) of 1860 splits.
+It applies even at sizes skipped by pricing.
+At [every even cap](../research/thm-sorted-halves.md), a
+winner is determined by the multiset of distances of its
+splits from the midpoint. Ties with the same multiset,
+including any purely reflected exchange, are excluded.
+
+For large $m$ consider two trees with $G\ge G_m-m^{-3}$.
 [Incident order](../research/thm-incident-order.md) rules out
 opposite changes with a shared endpoint of the parent intervals.
 [Mirror order](../research/thm-mirror-order.md) forces each reflected
 left split into the right half of the same tree. Between two trees
 the reflection conclusion applies outside the stated central interval.
-Neither inclusion orders the two whole trees.
+For exact winners at sufficiently large sizes,
+[integral reflections](../research/thm-reflection-order.md)
+also determine the allocation of the incident splits from
+their total at every vertex. For the quantifiers, combine
+[small circles](../research/lem-small-circles.md) with the
+finitely many [fixed circles](../research/lem-fixed-circle.md)
+left over. The threshold is not explicit. The finite search
+checks every reflection independently. The
+[equivalent address rules](../research/lem-turn-words.md)
+give both orientations of inclusion along each side.
+They still leave incomparable pairs of splits.
+
+For the scale of any such exchange see
+[the common split threshold](../research/thm-split-threshold.md).
+Two different positions or counts can be compared by
+[aligning their parent columns](../research/lem-aligned-rows.md).
+At a rational limiting ratio this gives the
+[switch of a periodic problem](../research/lem-periodic-splits.md).
+On either side of the relative boundary band the choice is
+forced even at a skipped count. Inside the band this comparison
+does not determine the sign of a height difference.
 
 Start with two distinct winners differing by one removed split
 and one added split at separate vertices. The
@@ -181,7 +214,15 @@ and one added split at separate vertices. The
 [slope estimate](../research/lem-crossing-gap.md) control the
 crossing but allow its location to be zero. For larger differences
 check the [cyclic prefix criterion](../research/thm-prefix-return.md)
-before using the [ordered-prefix argument](../research/thm-prefix-crossing.md).
+and [turn separations](../research/lem-rival-distance.md).
+For ordered lists the [ordered-prefix argument](../research/thm-prefix-crossing.md)
+gives a positive slope difference. The
+[global test](../research/thm-global-crossing.md) gives a single
+crossing even for interlaced changes. At equality the two
+[positive controllers](../research/thm-cyclic-marks.md) are
+strictly ordered on the positive real axis. The problem leaves
+their values free. When the ordinary prefixes have both signs,
+common marked roots in the two extremal gaps move oppositely.
 A general proof must also handle unordered prefixes and any
 finite range excluded by eventual estimates. Do not assume
 [nested winners](../research/fail-greedy.md) or that the

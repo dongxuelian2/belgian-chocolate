@@ -1,9 +1,11 @@
-// Quadratic-time ball certificate for an ordered tree. See L-STRUCTURED-BOX.
+// Quadratic-time certificates for an ordered tree. See L-STRUCTURED-BOX
+// and L-INTEGER-BOX. Either implementation checks every inequality.
 #include <flint/arb.h>
 #include <cstdint>
 #include <vector>
 constexpr int sign_table[3][3] = {{0,1,-1},{-1,0,1},{1,-1,0}};
 #include "height_seed.hpp"
+#include "height_mixed.hpp"
 
 namespace {
 using seed::Wide;
@@ -65,6 +67,16 @@ inline void factor(arb_ptr prod, arb_srcptr x, int j) {
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (false)
 
+bool valid_counts(int n, const int *c, const int *m) {
+    if (n < 3 || n > 16384) return false;
+    int counts[3] = {};
+    for (int i = 0; i < n; ++i) {
+        if (c[i] < 0 || c[i] >= 3 || m[i] < 1 || m[i] > n) return false;
+        counts[c[i]] += m[i];
+    }
+    return counts[0] == n-1 && counts[1] == n-2 && counts[2] == n;
+}
+
 int verify(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide logp,
            const Wide *uu, const Wide *vv, int64_t *out) {
     vector<Ball> x(n), u(n), v(n), step(n), ju(n), jv(n), ba(n), bb(n);
@@ -72,8 +84,8 @@ int verify(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide logp
     Ball t, lp, tmp, h, six, eps, one, gap_min, radius, tolerance;
     arb_one(one);
     arb_set_ui(six, 6);
-    arb_mul_2exp_si(eps, one, -50);
-    arb_mul_2exp_si(gap_min, one, -29);
+    arb_mul_2exp_si(eps, one, -58);
+    arb_mul_2exp_si(gap_min, one, -35);
     arb_mul_2exp_si(radius, one, -45);
     arb_div_ui(tolerance, radius, 4000*n, prec);
     CHECK(center(t, tt) && center(lp, logp));
@@ -194,12 +206,24 @@ int verify(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide logp
 }
 } // namespace
 
-extern "C" int certify(int n, const double *input, const double *params, const int *c,
-                       const int *m, int64_t *out) {
-    CHECK(3 <= n && n <= 2400);
+#include "height_checked.hpp"
+
+extern "C" int certify_reference(int n, const double *input, const double *params, const int *c,
+                                 const int *m, int64_t *out) {
+    CHECK(valid_counts(n, c, m));
     vector<Wide> x(input, input+n), u(n), v(n);
     Wide t = params[0], lp = params[1];
-    int rc = seed::refine(n, x.data(), t, lp, c, m, u.data(), v.data(), 1.e-21Q, 6);
+    int rc = seed::refine(n, x.data(), t, lp, c, m, u.data(), v.data(), 1.e-22Q, 7);
     if (rc < 0) return rc;
     return verify(n, c, m, x.data(), t, lp, u.data(), v.data(), out);
+}
+
+extern "C" int certify(int n, const double *input, const double *params, const int *c,
+                       const int *m, int64_t *out) {
+    CHECK(valid_counts(n, c, m));
+    vector<Wide> x(input, input+n), u(n), v(n);
+    Wide t = params[0], lp = params[1];
+    int rc = mixed::refine(n, x.data(), t, lp, c, m, u.data(), v.data());
+    if (rc < 0) return rc;
+    return checked::verify_fast(n, c, m, x.data(), t, lp, u.data(), v.data(), out);
 }

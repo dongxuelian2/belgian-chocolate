@@ -1,7 +1,7 @@
 ---
 id: T-BIT-SELECTOR
 status: proved
-statement: "At cap 2m, exp(O(log⁶(m+1))) deterministic bit operations give a square integer quadratic system with a unique real zero in a given rational box, nonsingular there. Its output coordinates specify the threshold, the first winning tree, a normalized extremizer and the number of winners. To print the first winning tree and test uniqueness it suffices to take O(log⁶(m+1)) nonadaptive integer-circuit signs after the same bit work."
+statement: "At cap 2m, exp(O(log⁵(m+1))) deterministic bit operations give a square integer quadratic system with a unique real zero in a given rational box, nonsingular there. Its output coordinates specify the threshold, the first winning tree, a normalized extremizer and the number of winners. To print the first winning tree and test uniqueness it suffices to take O(log⁵(m+1)) nonadaptive integer-circuit signs after the same bit work."
 requires: [T-QUASI-SEARCH, T-TREE-CIRCUITS, T-TREE-BITS, L-TREE-CONDITION, T-TREE-FACTORS, D-FIBERS, T-TREE, T-LIFT-EQUALITY]
 ---
 
@@ -37,7 +37,7 @@ distinct candidates by their preorder bit strings. Write $N$ for
 their number and put
 $$
  L=\lceil\log_2(N+1)\rceil,\qquad
- C_m=\exp(O(\log^6(m+1))).
+ C_m=\exp(O(\log^5(m+1))).
 $$
 The number $N$, any fixed power of it and polynomial factors
 in $m$ are covered by $C_m$. The list contains every winning

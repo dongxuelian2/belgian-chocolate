@@ -1,7 +1,7 @@
 ---
 id: T-CENTER-INTERVALS
 status: proved
-statement: "Given m and p≥1 one can mark rational intervals of total length ≤2⁻ᵖ in (−1,1) and print the unique m-leaf winning tree on every complementary interval, in exp(O(log⁶(m+1))) poly(m,p) bit time. The number of centers with any tie for the highest tree is exp(O(log⁶(m+1))) at most. The marked set may contain zero."
+statement: "Given m and p≥1 one can mark rational intervals of total length ≤2⁻ᵖ in (−1,1) and print the unique m-leaf winning tree on every complementary interval, in exp(O(log⁵(m+1))) poly(m,p) bit time. The number of centers with any tie for the highest tree is exp(O(log⁵(m+1))) at most. The marked set may contain zero."
 requires: [T-CENTER-SEARCH, T-CENTER-EXCEPTIONS, L-JET-SEPARATION, L-TREE-GERMS, L-CENTER-KERNEL, T-TREE]
 ---
 
@@ -17,7 +17,7 @@ assume that there are no ties at the original center.
 
 Take the [single list](thm-center-search.md) for the entire
 segment, removing duplicates. Use degree $d=m+1$ and write
-$C_m=\exp(O(\log^6(m+1)))$, permitting the constant to change
+$C_m=\exp(O(\log^5(m+1)))$, permitting the constant to change
 between uses. There are at most $C_m$ pairs in the list.
 By [the intersection bound](thm-center-exceptions.md#the-dependence-on-a-requested-exceptional-length)
 they have $O(C_m d^7)$ real intersections in total.

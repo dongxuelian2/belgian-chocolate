@@ -1,7 +1,7 @@
 ---
 id: T-PROFILE
 status: proved
-statement: "For a binary cap n≥1 and integer p≥16, a rational interval of width 2^(−p) for δₙ* is computable in poly(log(n+1)) exp(O(p⁴)) bit operations without enumerating trees. At even caps one can also return a partition with at most n/2 leaves achieving this accuracy. The bound includes all precision costs."
+statement: "For a binary cap n≥1 and integer p≥16, a rational interval of width 2^(−p) for δₙ* is computable in poly(log(n+1)) exp(O(p³)) bit operations without enumerating trees. At even caps one can also return a partition with at most n/2 leaves achieving this accuracy. The bound includes all precision costs."
 requires: [T-TREE, D-BALANCE, L-SPLIT-UPPER, L-FAREY-SAMPLING, L-EVALUATE, L-CYLINDER, L-PROFILE, T-COMMON]
 ---
 
@@ -13,7 +13,7 @@ This is a second search method, independent of the asymptotic
 constant, the ball estimates and exact comparisons of tree
 values. It gives **quasipolynomial time in reciprocal error**.
 For instance, for absolute error $n^{-A}$ with any fixed $A>0$
-the bound is $\exp(O_A(\log^4(n+1)))$ including arithmetic.
+the bound is $\exp(O_A(\log^3(n+1)))$ including arithmetic.
 The algorithm passes approximate values across each vertical
 cut in a cylinder. It takes both probabilities into account before
 optimizing the slit.
@@ -156,7 +156,7 @@ it. All counts except the state lists are polynomial in
 $2^p$ and the input bit size. Only a fixed power of the list
 size is used, including the choices of the two end leaves,
 transition tests and path recovery. Hence the total bit cost
-is $\operatorname{poly}(\log(n+1))\exp(O(p^4))$.
+is $\operatorname{poly}(\log(n+1))\exp(O(p^3))$.
 
 For $n=2m+1$ use the preceding even answer whenever
 $m\ge10^{52}$ by [the effective plateau](lem-split-upper.md#an-effective-range).

@@ -49,18 +49,18 @@ The [fixed-order procedure](research/thm-fixed-order.md)
 admits [polynomial bit approximations](research/thm-price-defect.md)
 of error $O_\gamma(n^{-2-\gamma})$ for every $0<\gamma<8/51$.
 For width $2^{-p}$ there is a [dynamic program](research/thm-profile-search.md)
-using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
+using $\operatorname{poly}(\log(n+1))\exp(O(p^3))$ bit operations.
 The [quasipolynomial enumeration](research/thm-quasi-search.md)
-uses $\exp(O(\log^6(n+1)))\operatorname{poly}(n,p)$ bit operations.
+uses $\exp(O(\log^5(n+1)))\operatorname{poly}(n,p)$ bit operations.
 It also lists all possible winners, allowing extra candidates.
 
 The [exact selector](research/thm-bit-selector.md) writes
 a quadratic system with a single nonsingular real solution
-in a specified box in $\exp(O(\log^6(n+1)))$ bit time.
+in a specified box in $\exp(O(\log^5(n+1)))$ bit time.
 Its coordinates include the threshold, a normalized extremizer,
 the first winning tree and the number of winners. Printing the
 tree as ordinary bits still involves up to
-$O(\log^6(n+1))$ [integer-circuit signs](research/thm-tree-circuits.md).
+$O(\log^5(n+1))$ [integer-circuit signs](research/thm-tree-circuits.md).
 The [general bound including signs](research/thm-circuit-search.md)
 is $2^{O(n)}$ bit operations in polynomial space.
 
@@ -86,14 +86,25 @@ is $2^{O(n)}$ bit operations in polynomial space.
   the problem to [a finite set of splits](research/thm-split-universe.md).
   [Joint bounds on the angles](research/lem-angle-envelopes.md)
   exclude all surviving families.
-* At [many even orders](research/thm-periodic-orders.md) one can
+* At [every even order through 4096](research/thm-even-range.md)
+  the relaxed maximizer is unique up to scaling and reversal.
+  At [many larger even orders](research/thm-periodic-orders.md) one can
   print the unique winning tree in polynomial bit time, including
   all comparisons. For each $\eta>0$, the algorithm certifies
   $\Omega_\eta(M^{3/4-\eta})$ distinct sizes $m$ in every sufficiently
-  large $[M,2M]$. The [order at each vertex](research/thm-incident-order.md),
-  [reflection across the midpoint](research/thm-mirror-order.md) and
-  [unique cyclic extrema](research/thm-prefix-return.md) constrain
-  ties. Uniqueness at every even order is open.
+  large $[M,2M]$. At [every even cap](research/thm-sorted-halves.md)
+  each split to the left of the midpoint is also present in
+  reflection on the right. Two winners would have to differ
+  in their multisets of distances from the midpoint.
+  At all sufficiently large orders the
+  [wider child at every fork](research/thm-reflection-order.md)
+  contains the reflected narrower child. The
+  [three rules on split addresses](research/lem-turn-words.md)
+  express all these reflection comparisons. Possible ties must
+  have [unique cyclic extrema](research/thm-prefix-return.md),
+  and all their differences must lie in a shrinking relative
+  band around a [common split threshold](research/thm-split-threshold.md).
+  Uniqueness at every even order is open.
 
 ## Exact asymptotics
 
@@ -143,13 +154,16 @@ unique, with $0.98148774141431063097<\delta_{22}^*<0.98148774141431063098$.
 A [chain comparison](research/thm-chain-ties.md) gives the unique
 winning tree at every even order through 86. For example,
 $0.985787153982702759<\delta_{86}^*<0.985787153982702760$.
-An [integer certificate](research/fail-greedy.md) shows that
-best single refinements fail by 82 leaves and gives strict
-witnesses at caps 72 and 164.
+[Conditional split charges](research/lem-conditional-charges.md)
+extend the [comparison through 4096](research/thm-even-range.md).
+The first failure of [greedy refinement](research/fail-greedy.md)
+is at cap 164. The optimum deletes $13/15$ and inserts $5/13,5/14$
+in the winner at 162. At the upper end of the comparison,
+$0.987203150061484<\delta_{4096}^*<0.987203150061485$.
 
 The [running guide](docs/RUNNING.md) describes the lightweight
 checks below and the dependencies for `python run.py all`, which
-also replays the computer-assisted parity comparisons.
+also replays the parity and uniqueness comparisons.
 See [AGENTS.md](AGENTS.md) for the research workflow.
 
 ~~~sh

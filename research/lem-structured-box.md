@@ -1,7 +1,7 @@
 ---
 id: L-STRUCTURED-BOX
 status: proved
-statement: "For any Farey tree with 3≤d≤2400 distinct vertices, the residual and divided-difference tests below certify the ordered solution of T-TREE-FACTORS within relative gap and relative squared-height error 2⁻⁴⁵. They require O(d²) ball operations and O(d) working storage."
+statement: "For any Farey tree with 3≤d≤16384 distinct vertices, the residual and divided-difference tests below certify the ordered solution of T-TREE-FACTORS within relative gap and relative squared-height error 2⁻⁴⁵. They require O(d²) arithmetic operations and O(d) working storage."
 requires: [T-TREE-FACTORS, D-FIBERS]
 ---
 
@@ -54,7 +54,7 @@ The two parameter columns of the constrained derivative are $a,f$.
 ## Tests at the center
 
 Write $g$ for the smallest consecutive gap. Require
-$g>2^{-29}$, $9+2^{-30}<T<60$ and $r=2^{-45}$.
+$g>2^{-35}$, $9+2^{-30}<T<60$ and $r=2^{-45}$.
 Take arbitrary real columns $U,V$. Put $B=RD$ with
 
 $$
@@ -69,7 +69,7 @@ bounds in absolute value, using maximum norms for vectors.
 * Consecutive divided differences with respect to $x$ have
   modulus less than 3 for $U$ and less than 100 in each
   column of $R$, including differences using the diagonal.
-* $JU-a,JV-b,Ba-U,Bb-V$ have norms below $e=2^{-50}$.
+* $JU-a,JV-b,Ba-U,Bb-V$ have norms below $e=2^{-58}$.
 * $\|F\|_\infty<r/(4000d)$.
 
 Here is how two columns control the full inverse. With
@@ -135,7 +135,12 @@ at the center times the current residual contracts the radius
 $r$ ball into itself, since its initial step has norm below
 $r/4$ and $1000d\cdot32d\,r<1/2$. The zero has $T>9$.
 
-The [verifier](../scripts/height_boxes.cpp) evaluates these
+At the stated limits $(90d/g+2+18d)e<0.176$ and
+$1000d\cdot32d\,r\le0.244141$. The earlier tests with
+$d\le2400$, $g>2^{-29}$ and $e=2^{-50}$ also satisfy both
+strict bounds of $1/2$.
+
+The [reference verifier](../scripts/height_boxes.cpp) evaluates these
 inequalities in 128-bit Arb balls. It streams the lower triangle
 of $R$, checking both directions of consecutive differences by
 symmetry, then both neighbors of each diagonal entry. The
@@ -145,3 +150,5 @@ only candidate centers and columns. The test starts again
 from dyadic values independently of the method used to find them. The [driver](../scripts/height_boxes.py) uses
 outward integer bounds on $10^{11}x_i$ and
 $10^{16}\log(T/3)/2$ after adding the proved errors.
+The [integer inner loop](lem-integer-box.md) verifies the same
+inequalities with explicit error allowances in the quadratic sums.

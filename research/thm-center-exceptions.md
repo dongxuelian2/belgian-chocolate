@@ -1,7 +1,7 @@
 ---
 id: T-CENTER-EXCEPTIONS
 status: proved
-statement: "For the moved centers of L-TREE-GERMS the set of |x|<1 with two degree-d heights closer than exp(−d⁷) has length at most exp(−d²/2) for large d. If the heights are that close at x=0 then their holomorphic continuations coincide somewhere within exp(−d²) of zero. For rational |x|<1 outside the exceptional set, exact selection of the unique highest tree takes exp(O(log⁶(d+1))) times a polynomial in the input length, in bit operations."
+statement: "For the moved centers of L-TREE-GERMS the set of |x|<1 with two degree-d heights closer than exp(−d⁷) has length at most exp(−d²/2) for large d. If the heights are that close at x=0 then their holomorphic continuations coincide somewhere within exp(−d²) of zero. For rational |x|<1 outside the exceptional set, exact selection of the unique highest tree takes exp(O(log⁵(d+1))) times a polynomial in the input length, in bit operations."
 requires: [L-TREE-GERMS, L-JET-SEPARATION, T-CENTER-SEARCH, T-TREE-FACTORS, L-TREE-SEPARATION]
 ---
 
@@ -75,7 +75,7 @@ $O(d^3)$ and each contributes $O(d^4)$ zeros. In particular
 a pair has only $O(d^7)$ real intersections over the whole
 segment, with multiplicities. We can also take just pairs
 from the [uniform list](thm-center-search.md). Then only
-$\exp(O(\log^6(d+1)))$ real centers can admit a tie for
+$\exp(O(\log^5(d+1)))$ real centers can admit a tie for
 the highest tree. See [the interval construction](thm-center-intervals.md)
 for an effective covering.
 

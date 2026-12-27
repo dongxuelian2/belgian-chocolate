@@ -82,14 +82,28 @@ $$
 \qquad 0.985787153982702759<\delta_{86}^*<0.985787153982702760.
 $$
 
-## Higher-order lower bounds
+## Orders 88 through 4097
 
-The [split comparison](fail-greedy.md#witness-and-comparison)
-gives $\delta_{72}^*>0.98552611596$ and
-$\delta_{164}^*>0.98646008882$. Each tree is specified by
-its successive mediants. These bounds use the same full
-controller class as the smaller caps. At 164 the better
-witness replaces the final two steps of the greedy path.
+The [extended comparison](thm-even-range.md) gives the
+unique ordered tree for each even cap in this range.
+Use the [replay](../docs/RUNNING.md#even-winners-through-4096)
+for the exact changes from the preceding tree. With
+$g=\log(\alpha/\sqrt3)$ the threshold is
+$(1+e^{-2g}/3)^{-1/2}$. Substitution of the outward bounds gives
+
+| Cap | Strict lower bound | Strict upper bound |
+|---:|---:|---:|
+| 88 | 0.985819602060682 | 0.985819602060683 |
+| 164 | 0.986460088820319 | 0.986460088820321 |
+| 1224 | 0.987126717937265 | 0.987126717937266 |
+| 2048 | 0.987170198636787 | 0.987170198636788 |
+| 3152 | 0.987193225419002 | 0.987193225419003 |
+| 4096 | 0.987203150061484 | 0.987203150061485 |
+
+At 164 the [alternative to the greedy path](fail-greedy.md#witness-and-comparison)
+is the unique maximizer. Each intervening odd cap and cap
+4097 have the same threshold as the preceding even cap by
+[the high-order plateau](thm-high-ties.md).
 
 ## Arbitrary orders
 

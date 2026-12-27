@@ -1,7 +1,7 @@
 ---
 id: L-CONSTRAINED-PROFILE
 status: proved
-statement: "With k=80+12⌈log₂ m⌉, on the split cut of denominator sum at most 2^(100k), the exact-count m maximum of s subject to prescribed and forbidden splits can be enclosed to width 2⁻ᵏ, or emptiness detected, in exp(O(log⁵(m+1))) bit time and polynomial space. At any score tolerance v=O(m⁻³) there is a certificate that all trees within v of the full maximum belong to the cut, successful for all large m."
+statement: "With k=80+12⌈log₂ m⌉, on the split cut of denominator sum at most 2^(100k), the exact-count m maximum of s subject to prescribed and forbidden splits can be enclosed to width 2⁻ᵏ, or emptiness detected, in exp(O(log⁴(m+1))) bit time and polynomial space. At any score tolerance v=O(m⁻³) there is a certificate that all trees within v of the full maximum belong to the cut, successful for all large m."
 requires: [T-PROFILE, L-CYLINDER, L-PROFILE, T-INCREMENT, T-TREE, L-SPLIT-UPPER, D-BALANCE]
 ---
 
@@ -31,7 +31,7 @@ This is polynomial in $m$, with a large exponent.
 For an arbitrary prescription requiring some of its splits
 and forbidding others, the maximum $s$ among **exactly** $m$
 leaves satisfying these rules within the cut can be enclosed
-to width $\xi_0$ in $\exp(O(\log^5(m+1)))$ bit operations and
+to width $\xi_0$ in $\exp(O(\log^4(m+1)))$ bit operations and
 polynomial space. The empty case is detected.
 
 Indeed a split is present precisely when its mediant is a
@@ -65,11 +65,11 @@ middle state **by exhaustive iteration** and testing the
 two halves recursively, stopping at one edge. The path
 length is at most $m$. One state can be generated in
 polynomial space by the profile construction, and there
-are at most $\exp(O(k^4))$ states over all vertices.
+are at most $\exp(O(k^3))$ states over all vertices.
 The [local test](thm-profile-search.md#local-tests) uses
 $2^{O(k)}$ bit operations with polynomial space in $m$.
 Thus the recursion has depth $O(\log m)$, with at most
-$\exp(O(k^4))$ choices per level, all processed successively.
+$\exp(O(k^3))$ choices per level, all processed successively.
 The outer grids, endpoints and interface states cost just
 one further such factor. This proves the stated bound.
 

@@ -20,8 +20,9 @@ Consequently no chain from the root can be optimal at **every**
 size through 82. Such a chain would have to follow the unique
 best child at each step. In particular no fixed priority list
 of splits with nested optimal prefixes can solve every cap.
-We make no assertion about the first failure of the rule or
-about the globally best tree at 82.
+The [separate global comparison](thm-even-range.md#when-the-best-single-refinement-first-fails)
+shows that 82 is the first failure and that the alternative
+below is the unique winner there.
 
 ## Witness and comparison
 
