@@ -180,7 +180,9 @@ extend the [comparison through 4096](research/thm-even-range.md)
 and [through 8192](research/thm-even-extension.md).
 The first failure of [greedy refinement](research/fail-greedy.md)
 is at cap 164. The optimum deletes $13/15$ and inserts $5/13,5/14$
-in the winner at 162. At the upper end of the comparison,
+in the winner at 162. At [cap 6876](research/calc-pricing-6876.md)
+the unique winner loses to a tree at cap 6874 or 6878 for every
+linear leaf price on squared height. At the upper end of the comparison,
 $0.987219900487231370<\delta_{8192}^*<0.987219900487231371$.
 
 The [running guide](docs/RUNNING.md) describes the lightweight

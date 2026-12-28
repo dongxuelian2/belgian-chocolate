@@ -164,6 +164,26 @@ The height columns in `build/even-extension.tsv` use units
 of $10^{-18}$ in $g$. The first row contains all winning splits
 at 4098. Later rows specify changes relative to the previous row.
 
+## Pricing at cap 6876
+
+Run `python3 run.py pricing-6876` with the dependencies for
+`even-extension`. The [checker](../scripts/check_6876.py) rebuilds
+the [four trees](../research/calc-pricing-6876.md), certifies their
+log heights and checks the threshold gap between the two trees
+at cap 6876. It needs no previously generated files. The global
+upper bound at 6876 comes from [the full even comparison](../research/thm-even-extension.md#the-closest-pair).
+
+To check just the pricing inequality from the four stored intervals,
+run `python3 scripts/check_6876.py --bounds-only` with the standard
+library. Both modes end with
+
+~~~text
+P minus Q in g units 26840 to 26842
+I plus U minus twice P in g units, at least 1276969
+Average excess in G, at least 48990937 times 10^-18
+PASS pricing gap at cap 6876 given T-EVEN-EXTENSION
+~~~
+
 ## Arithmetic orbits
 
 Run `python run.py passports` with `python-flint`. The

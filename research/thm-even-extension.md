@@ -118,6 +118,10 @@ the lower gap bounds at all other new sizes. For the
 preceding comparison from 88 through 4096 use the bound
 $7\cdot10^{-13}$ from T-EVEN-RANGE.
 
+Taking the intersection and union of this closest pair gives
+[a four-tree certificate](calc-pricing-6876.md) that no linear
+leaf price for squared height selects the winner at cap 6876.
+
 Run `python run.py even-extension` to produce
 `build/even-extension.tsv`. Its first line of data gives
 the full winning set at 4098. The subsequent lines give

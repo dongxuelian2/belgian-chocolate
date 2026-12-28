@@ -34,7 +34,9 @@ in [every subinterval](thm-short-orders.md) of length $H\ge M^{7/8}$.
 Every size reached by a maximizing price for squared height
 has [a single winner with a gap](lem-price-gap.md). A
 [positive proportion](thm-skipped-orders.md) of sizes is
-missed by all such prices.
+missed by all such prices. At [cap 6876](calc-pricing-6876.md)
+the intersection and union of the top two trees certify this
+failure for the unique winner.
 At large sizes all possible disagreements lie on the same
 [limiting split boundary](thm-split-threshold.md). It depends
 on the ratio of the parent denominators as well as the location
