@@ -27,25 +27,28 @@ test. At fixed $d=\lceil n/2\rceil+1$ the even order allows one
 additional support point in each row. Common entries, roots
 at zero, missing degrees and both gain signs are covered.
 
-Below $0<\gamma<8/51$ is fixed and
-$C(n)=\exp(O(\log^5(n+1)))$ denotes a bit bound,
+Below $0<\gamma<1180/7503$ is fixed and
+$C(n)=\exp(O(\log^3(n+1)))$ denotes a bit bound,
 with constants allowed to vary between uses.
 
 | Requested output | Bound |
 |---|---|
 | Exact description at any cap | [One polynomial system](thm-common-selector.md#size-and-interpretation) with $O(n^2)$ arithmetic gates and no pattern list |
-| Additive error $O(n^{-2-\gamma})$ | [Polynomial bit time in $n$](thm-price-defect.md), including a tree |
+| Additive error $O(n^{-2-\gamma})$ | [Polynomial bit time in $n$](thm-trial-price.md), including a tree |
 | Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^3))$ bit operations |
 | One tree and its normalized controller to $p$ bits | [Polynomial bit time in $n,p$](thm-tree-bits.md) |
 | Certified width $2^{-p}$ at high precision | [Quasipolynomial enumeration](thm-quasi-search.md) in $C(n)\operatorname{poly}(n,p)$ bit time |
 | All winning trees, possibly with extra candidates | [Quasipolynomial enumeration](thm-quasi-search.md) in $C(n)$ bit time and polynomial space |
 | Exact threshold, normalized extremizer, first winning tree and tie count as coordinates of a unique isolated solution | [One nonsingular quadratic system in a rational box](thm-bit-selector.md) in $C(n)$ bit time |
-| Winning tree as ordinary bits and a uniqueness test | $C(n)$ bit time plus [at most $O(\log^5(n+1))$ nonadaptive integer-circuit signs](thm-bit-selector.md#rational-approximation-to-a-discrete-test) |
+| Winning tree as ordinary bits and a uniqueness test | $C(n)$ bit time plus [at most $O(\log^3(n+1))$ nonadaptive integer-circuit signs](thm-bit-selector.md#rational-approximation-to-a-discrete-test) |
 | Winning tree as ordinary bits, including sign costs | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$, also achievable in [polynomial space](thm-circuit-search.md#polynomial-space-and-singly-exponential-bit-time) |
 
 For every $\eta>0$, a [polynomial bit algorithm](thm-periodic-orders.md)
 finds $\Omega_\eta(M^{3/4-\eta})$ distinct sizes $m$ in each sufficiently
 large $[M,2M]$ and prints the unique winner for each of them.
+Every [short interval](thm-short-orders.md) of length
+$H\ge M^{7/8}$ inside it has $\Omega_\eta(HM^{-1/4-\eta})$
+entries of that list.
 The [skipped sizes](thm-skipped-orders.md) explain a limitation
 of this procedure.
 
@@ -65,7 +68,8 @@ quantifier elimination.
 2. The [threshold table](index-thresholds.md) identifies
    the even winners through 86. The
    [conditional split comparison](thm-even-range.md) gives
-   the next 2005 winners through 4096. For any larger order one
+   the next 2005 winners through 4096. The [extended list](thm-even-extension.md)
+   gives the following 2048 winners through 8192. For any larger order one
    needs only the even cap $2\lfloor n/2\rfloor$.
    The [height gap and angle bounds](thm-high-ties.md)
    exclude all primitive odd maxima. The independent
@@ -90,12 +94,16 @@ quantifier elimination.
    gives a short description of the transmitted values.
    [Match successive intervals](thm-profile-search.md#matching-successive-intervals)
    by reachability, retaining the least number of leaves.
-   For the smaller list above, [compare two pairs of trees
-   with the same union and intersection](lem-independent-changes.md).
-   This bounds the number of independent alternatives at
-   each spatial scale. Use it to [count the possible leaf
-   lists](lem-path-count.md) and then
-   [enumerate them](thm-quasi-search.md) with no duplicates.
+   [Counts near each cut](lem-cut-counts.md) bound the effect
+   of exterior choices. Use [simultaneous exchanges](thm-sparse-exchanges.md)
+   and [successive count differences](lem-count-entropy.md) to
+   bound the number of trees, then [enumerate them](thm-quasi-search.md)
+   with no duplicates. To keep polynomial space as well, refine
+   [approximate counts](lem-band-counts.md) and
+   [improve each side of a cut](thm-cut-search.md) to get a
+   [different prefix test](thm-space-search.md).
+   An alternative uses [independent changes](lem-independent-changes.md)
+   to [count the leaf lists](lem-path-count.md) at fixed path endpoints.
    This step uses the [profile test with fixed splits](lem-constrained-profile.md),
    which also gives a [separate list bound](thm-prefix-search.md) via
    [cyclic extrema](thm-prefix-return.md) and
@@ -105,9 +113,41 @@ quantifier elimination.
    polynomials](lem-harmonic-bits.md). Their overlap estimates
    control the error by the maximum principle. Recover the
    [real marks and coefficients](thm-tree-bits.md) from the
-   separate exit probabilities. A [quadratic polynomial
+   separate exit probabilities. For the logarithmic equations,
+   an [inverse by residues](lem-contour-inverse.md) and the
+   [sharp mark spacing](lem-mesh-marks.md) give a
+   [linear conditioning bound](thm-log-inverse.md) on the
+   mesh family. A [Bézoutian identity](lem-tree-bezoutian.md)
+   gives the determinant and inertia from the split depths.
+   The [coefficient equations](thm-coefficient-rate.md)
+   amplify errors exponentially even at optimal trees.
+   A [quadratic polynomial
    system and deformation](lem-tree-separation.md) give a
    sufficient precision even for certifying equality.
+   For a smaller explicit budget group the roots by
+   [multiplicity and color](lem-passport-degree.md).
+   A [valuation identity](lem-three-fiber-metric.md) bounds
+   the [denominators](thm-height-denominators.md), while a lifted
+   graph bounds the [complex conjugates](lem-height-conjugates.md).
+   The [norm test](thm-passport-separation.md) takes at most
+   $O(d^4\,256^d)$ bits of precision and less when the two
+   multiplicity lists give smaller degree bounds. At $p>d$
+   the [three possible reductions](lem-tame-marks.md) yield
+   a [test over finite fields](thm-prime-test.md).
+   The [two local parameters](lem-local-branches.md) at a split
+   and [contact with inversion](lem-symmetric-turn.md) give a
+   [linear bound on ramification](thm-tame-inertia.md) at $p>2d$.
+   The [marked family](lem-marked-family.md) counts
+   [poles by permutations](thm-pole-degree.md). Counting
+   [zeros at the boundary](thm-boundary-count.md) subtracts
+   two explicit sums from this budget. Counting
+   the [planar maps](thm-map-degree.md) gives the uniform
+   improvement $O(d^{12}\,64^d)$ bits with a strictly
+   smaller exponential base on the mesh family.
+   [Absent conjugates](thm-orbit-count.md) bound the
+   degree of a possible tie, with [exact orbit counts](thm-tree-orbits.md)
+   through six leaves. The [primitive count](thm-primitive-count.md)
+   omits [repeated factors from compositions](fail-passport-injectivity.md).
 6. For exact comparisons use the [conditioning bound](lem-tree-conditioning.md)
    to start a [simultaneous iteration](thm-tree-circuits.md)
    for the ordered solution and its inverse Jacobian.
@@ -130,7 +170,7 @@ and changing boundary labels by separate estimates.
 
 ## Next Steps
 
-Can the [precision bound](lem-tree-separation.md#a-uniform-comparison-precision)
+Can the [precision bound](thm-map-degree.md#exact-comparisons)
 be reduced to $2^{o(n)}$ bits for the screened candidates?
 That would give a subexponential bit bound for the full exact
 selection. A direct comparison from triangulations could also
@@ -139,5 +179,10 @@ bypass worst-case algebraic separation. The
 [interval certificates](thm-center-intervals.md) give the
 winning words in quasipolynomial time outside rational
 intervals of total length at most $2^{-p}$ in $(-1,1)$,
-with a polynomial factor in $p$. These intervals can
-contain the prescribed center zero.
+with a polynomial factor in $p$. For every sufficiently
+large $m$, [tie centers](thm-center-spacing.md) come
+within $O(m^{-2/3})$ of every center. Each pair of contenders
+at zero has [at most $O(r^2\log^2(2r))$ intersections](thm-rival-contact.md)
+in a fixed complex neighborhood of the center interval, where
+$r$ counts ordinary sign runs. Can one certify separation
+at the prescribed center zero itself?

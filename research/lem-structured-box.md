@@ -152,3 +152,39 @@ outward integer bounds on $10^{11}x_i$ and
 $10^{16}\log(T/3)/2$ after adding the proved errors.
 The [integer inner loop](lem-integer-box.md) verifies the same
 inequalities with explicit error allowances in the quadratic sums.
+
+## A sharper height from the same tests
+
+For the stated tests with $e=2^{-58}$ let
+$D_0=\sum_i m_i |F_i|$ at the center. The relative error of $T$
+is at most $32 D_0$. This uses the computed residuals and requires
+only one additional sum. The uniform radius $r$ still bounds the
+errors in the positions.
+
+Indeed use $\|y\|_D=\sum_i m_i |y_i|$ for right sides.
+For $i\ne j$ the commutator formula gives
+$|E_{ij}|\le 14e m_j/g$. Hence
+$\sum_{i\ne j}m_i |E_{ij}|/m_j\le42de/g$ for each column.
+The earlier diagonal bound $(48d/g+2)e$ is unchanged.
+For $\|y\|_D\le1$ the same step has
+$\|z\|_\infty\le6$, $|q|\le6$ and
+$$
+ |p|=\left|\frac{U_1z_d-U_dz_1}{U_1+U_d}\right|\le6.
+$$
+Thus the right side error has $D$-norm at most
+$(90d/g+2+18d)e<1/2$. The slopes of $z$ are bounded by
+100, giving a step norm at most $100+6+3\cdot6=124$ and
+relative $T$ step at most 12. The Neumann series gives
+inverse bounds 248 and 24 respectively.
+
+Write $s\le r$ for the norm of the actual displacement to the
+zero already proved to exist. The Taylor remainder has
+$D$-norm at most $48d^2s^2$ by the single-row second derivative
+bound $32d$. Set $W=D_0+48d^2s^2$. Then $s\le248W$, so
+$$
+ W\le D_0+48\cdot248\,d^2r W\le D_0+0.091W.
+$$
+The claimed relative error follows from $24W\le32D_0$.
+With the tight height option both verifiers pad $T$ by this
+relative bound and return outward integer bounds on
+$10^{18}\log(T/3)/2$.

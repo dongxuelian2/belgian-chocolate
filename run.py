@@ -17,7 +17,11 @@ EXTENDED = {
     "twenty-one": "check_twenty_one.py",
     "parity": "check_parity.py",
     "native": "check_native.py",
+    "passports": "check_passports.py",
+    "turn-jet": "check_turn_jet.py",
+    "turn-flags": "check_turn_flags.py",
     "even": "check_even.py",
+    "even-extension": "check_even_extension.py",
     "mirror": "check_mirror.py",
     "uniform": "check_uniform.py",
 }

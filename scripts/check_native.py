@@ -9,6 +9,7 @@ import numpy as np
 
 def main():
     solver = compile_solver(reference=False)
+    tight = compile_solver(reference=False, tight=True)
     t = Trees(read_sequence()[:510], solver)
     marks = [0, t.n-1]
     tests = 0
@@ -20,6 +21,16 @@ def main():
         require(solver.certify_reference(*sample.inputs(), b.ctypes.data) == 0,
                 "reference certificate")
         require(np.array_equal(a, b), "different rounded enclosures")
+        u, v = np.empty_like(a), np.empty_like(a)
+        require(tight.certify(*sample.inputs(), u.ctypes.data) == 0 and
+                tight.certify_reference(*sample.inputs(), v.ctypes.data) == 0,
+                "tight height certificates")
+        require(np.array_equal(u[:-1], a[:-1]) and np.array_equal(v[:-1], a[:-1]),
+                "positions changed with height unit")
+        lo, hi = map(int, a[-1])
+        require(100*lo <= min(u[-1, 0], v[-1, 0]) <= max(u[-1, 0], v[-1, 0])
+                <= min(u[-1, 1], v[-1, 1]) <= max(u[-1, 1], v[-1, 1]) <= 100*hi,
+                "tight bounds disjoint or outside the original bound")
         tests += 1
 
     for j in t.seq:
@@ -49,7 +60,7 @@ def main():
     ref.count[1] -= 1
     ref.points[2] = ref.points[1]
     require(solver.certify(*ref.inputs(), out.ctypes.data) != 0, "closed gap accepted")
-    print("PASS integer and Arb enclosures", tests, "trees and two rejection checks")
+    print("PASS integer and Arb enclosures", tests, "trees at both units and two rejection checks")
 
 
 if __name__ == "__main__":

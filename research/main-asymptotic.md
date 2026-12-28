@@ -140,3 +140,8 @@ subsequence? This requires controlling inverse sums at shorter
 averaging widths or finding a separate contribution at this scale.
 The [alternating increments](thm-increment-limit.md#consecutive-differences)
 first obstruct a common coefficient at scale $n^{-2}$.
+On the segment the distinct marks and the three real
+fibers counted with multiplicities all have the
+[same limiting density](thm-coefficient-rate.md) for optimal
+trees. Its logarithmic potential gives the exponential
+rate of the inverse coefficient Jacobian.

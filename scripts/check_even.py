@@ -39,6 +39,7 @@ def sorted_halves(fractions):
 
 def forced_prefix(values, heights):
     # Delete the final selected split and insert the first missing one.
+    require(heights[1860][0] > 5*HEIGHT//4, "forced log height")
     bound = max(values.outside, *values.charges[2047:CORE])
     cost = min(b[0]-a[1] for a, b in zip(heights[:1860], heights[1:]))
     require(cost-bound > 130000000, "forced prefix margin")
@@ -49,12 +50,12 @@ def forced_prefix(values, heights):
 class Values:
     """Use chronological indices in bit sets and Farey order for the solver."""
 
-    def __init__(self, trees, heights):
+    def __init__(self, trees, heights, *, core=CORE, limit=LIMIT, unit=HEIGHT):
         self.t = trees
-        self.seq = trees.seq[:CORE]
+        self.seq = trees.seq[:core]
         self.fractions = [trees.values[v] for v in self.seq]
-        require(len(trees.seq)+1 == len(heights) and len(self.seq) == CORE, "chain size")
-        self.known = {prefix(k): pair for k, pair in enumerate(heights[:CORE+1])}
+        require(len(trees.seq)+1 == len(heights) and len(self.seq) == core, "chain size")
+        self.known = {prefix(k): pair for k, pair in enumerate(heights[:core+1])}
         rank = {v: j for j, v in enumerate(self.seq)}
         vertices = sum(1 << v for v in self.seq)
 
@@ -65,12 +66,14 @@ class Values:
         self.down = [chronological(trees.down[v]) for v in self.seq]
         self.charges = [b[1]-a[0] for a, b in zip(heights, heights[1:])]
         require(min(self.charges) > 0, "positive increments")
-        # Every unlisted split has gain at most 1/(260 * (LIMIT+2)).
-        den = 260 * (LIMIT+2)
-        self.outside = max((HEIGHT+den-1)//den, *self.charges[CORE:])
+        # Every unlisted split has gain at most 1/(260 * (limit+2)).
+        den = 260 * (limit+2)
+        self.outside = max([(unit+den-1)//den] + self.charges[core:])
 
     def legal(self, mask):
-        return all(self.up[j] & ~mask == 0 for j in bits(mask))
+        # All initial consecutive selections have their ancestors already.
+        after = mask & (mask+1)
+        return all(self.up[j] & ~mask == 0 for j in bits(after))
 
     def compute(self, mask):
         require(self.legal(mask), "all parents present")
@@ -91,16 +94,20 @@ class Values:
         return " ".join(str(self.fractions[j]) for j in bits(mask)) or "-"
 
 
-def conditional(values, pool):
+def conditional(values, pool, *, start=0, threshold=5500000000, radius=24, extra=()):
     """Bound a later increment after deleting specified earlier splits."""
     w, v = values.charges, values.fractions
     watched = []
     # This choice affects sharpness only. All omitted interactions remain
     # covered by supermodularity. Indices start at zero.
-    for j in range(CORE):
-        watched.append(sum(1 << i for i in range(j)
-                           if w[j] >= 5500000000 and w[i] < w[j] and not (values.up[j] & (1 << i))
-                           and (i+j)*abs(v[i]-v[j]) <= 24))
+    for j in range(len(v)):
+        watched.append(sum(1 << i for i in range(start, j)
+                           if w[j] >= threshold and w[i] < w[j] and not (values.up[j] & (1 << i))
+                           and (i+j)*abs(v[i]-v[j]) <= radius))
+    for i, j in extra:
+        require(0 <= i < j < len(v) and not (values.up[j] & (1 << i)),
+                "eligible additional dependency")
+        watched[j] |= 1 << i
     queries = {}
     for j, earlier in enumerate(watched):
         missing = earlier
@@ -111,7 +118,7 @@ def conditional(values, pool):
             queries[j, missing] = base, base | (1 << j)
             missing = (missing-1) & earlier
     count = values.extend(pool, (x for pair in queries.values() for x in pair))
-    charge = {(j, 0): w[j] for j in range(CORE)}
+    charge = {(j, 0): w[j] for j in range(len(v))}
     for key, (base, child) in queries.items():
         charge[key] = values.known[child][1] - values.known[base][0]
     print("conditional increments", sum(s.bit_count() for s in watched),
@@ -152,17 +159,17 @@ def profiles(values, watched, charge):
 
 
 class Bounds:
-    def __init__(self, values, watched, charge):
+    def __init__(self, values, watched, charge, *, last=LAST):
         self.values = values
         self.groups = list(profiles(values, watched, charge))
         self.rows = [[0]]
         for group in self.groups:
             prev = self.rows[-1]
             row = []
-            for k in range(min(LAST+1, len(prev)+len(group)-1)):
+            for k in range(min(last+1, len(prev)+len(group)-1)):
                 first = max(0, k+1-len(prev))
-                last = min(k, len(group)-1)
-                row.append(max(prev[k-a]+group[a][0][0] for a in range(first, last+1)))
+                upper = min(k, len(group)-1)
+                row.append(max(prev[k-a]+group[a][0][0] for a in range(first, upper+1)))
             self.rows.append(row)
         self.upper = self.rows[-1]
         sizes = [len(g)-1 for g in self.groups]

@@ -1,7 +1,7 @@
 ---
 id: L-CONSTRAINED-PROFILE
 status: proved
-statement: "With k=80+12⌈log₂ m⌉, on the split cut of denominator sum at most 2^(100k), the exact-count m maximum of s subject to prescribed and forbidden splits can be enclosed to width 2⁻ᵏ, or emptiness detected, in exp(O(log⁴(m+1))) bit time and polynomial space. At any score tolerance v=O(m⁻³) there is a certificate that all trees within v of the full maximum belong to the cut, successful for all large m."
+statement: "With k=80+12⌈log₂ m⌉, on the split cut of denominator sum at most 2^(100k), the exact-count m maximum of s subject to prescribed and forbidden splits can be enclosed to width 2⁻ᵏ, or emptiness detected, in exp(O(log³(m+1))) bit time, or in exp(O(log⁴(m+1))) bit time with polynomial space. At any score tolerance v=o(m⁻²) there is a certificate that all trees within v of the full maximum belong to the cut, successful for all large m."
 requires: [T-PROFILE, L-CYLINDER, L-PROFILE, T-INCREMENT, T-TREE, L-SPLIT-UPPER, D-BALANCE]
 ---
 
@@ -9,7 +9,7 @@ requires: [T-PROFILE, L-CYLINDER, L-PROFILE, T-INCREMENT, T-TREE, L-SPLIT-UPPER,
 
 [Fixed orders](main-fixed-order.md) · [T-PROFILE](thm-profile-search.md) · [L-CYLINDER](lem-cylinder-grid.md) · [L-PROFILE](lem-column-profiles.md) · [T-INCREMENT](thm-even-increment.md) · [T-TREE](thm-tree.md) · [L-SPLIT-UPPER](lem-split-upper.md) · [D-BALANCE](def-balance.md)
 
-Let $0\le v\le C m^{-3}$ be rational, allowing polynomial
+Let $0\le v=o(m^{-2})$ be rational, allowing polynomial
 time in its bit length as an additional factor. Take a
 ternary list on the cut (required, forbidden, free).
 
@@ -31,8 +31,9 @@ This is polynomial in $m$, with a large exponent.
 For an arbitrary prescription requiring some of its splits
 and forbidding others, the maximum $s$ among **exactly** $m$
 leaves satisfying these rules within the cut can be enclosed
-to width $\xi_0$ in $\exp(O(\log^4(m+1)))$ bit operations and
-polynomial space. The empty case is detected.
+to width $\xi_0$ in $\exp(O(\log^3(m+1)))$ bit operations by dynamic
+programming. Using polynomial space instead costs
+$\exp(O(\log^4(m+1)))$ bit operations. The empty case is detected.
 
 Indeed a split is present precisely when its mediant is a
 vertex of the final partition. For a required vertex discard
@@ -59,6 +60,10 @@ In particular nonemptiness gives some acceptance by the
 positive one-leaf score and completeness. Any acceptance
 itself includes a legal tree, so the empty case is exact.
 
+The forward tables cost $\exp(O(k^3))$ operations in total as
+in T-PROFILE, since recording the count gives at most a factor
+$m+1$ in the number of states.
+
 To keep polynomial space, decide reachability between two
 states over a prescribed number of steps by guessing the
 middle state **by exhaustive iteration** and testing the
@@ -71,15 +76,16 @@ $2^{O(k)}$ bit operations with polynomial space in $m$.
 Thus the recursion has depth $O(\log m)$, with at most
 $\exp(O(k^3))$ choices per level, all processed successively.
 The outer grids, endpoints and interface states cost just
-one further such factor. This proves the stated bound.
+one further such factor. This gives $\exp(O(k^4))$ bit
+operations for the polynomial-space version.
 
 ## A certificate for the full cut
 
 First compute unconstrained intervals of width $\xi_0$ for
 $s_m,s_{m-1}$ using T-PROFILE before the sine conversion.
 Use its at-most budget and clipping error, justified by
-[strict refinement](def-balance.md). The same space bound
-holds by trying each permitted path length. Write $l_m$
+[strict refinement](def-balance.md). The polynomial-space
+version tries each permitted path length. Write $l_m$
 for the first lower endpoint and $u_{m-1}$ for the second
 upper endpoint. Test
 $$

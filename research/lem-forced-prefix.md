@@ -47,6 +47,10 @@ claimed margin. The check also tests membership of $1-v$
 for each $v<1/2$ in the [prefix](../scripts/even_chain.txt).
 
 In particular every maximizing tree from cap 4096 onward
-contains $P_{1860}$. Its splits after that prefix can be
+contains $P_{1860}$. The same check gives
+$g(P_{1860})>5/4$ (the lower integer bound is
+12735949438078548), so $\alpha(P_{1860})>6$ since
+$e^{5/2}>12$ by summing through degree six.
+Its splits after that prefix can be
 arbitrary subject to the tree rules in this test. It makes
 no nesting assumption on successive winners.

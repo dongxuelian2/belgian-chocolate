@@ -20,12 +20,13 @@ POSITION = 10**11
 HEIGHT = 10**16
 
 
-def compile_solver(reference=None):
+def compile_solver(reference=None, *, tight=False):
     BUILD.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=BUILD) as folder:
         dest = Path(folder) / "libheight_boxes.so"
         subprocess.run([os.environ.get("CXX", "g++"), "-std=gnu++17", "-O3", "-march=native", "-fPIC",
-                        "-shared", str(HERE / "height_boxes.cpp"), "-o", str(dest),
+                        "-shared", *(["-DCHOCOLATE_TIGHT_HEIGHT"] if tight else []),
+                        str(HERE / "height_boxes.cpp"), "-o", str(dest),
                         "-lflint", "-lquadmath"], check=True)
         lib = ct.CDLL(str(dest))
     lib.guess.argtypes = [ct.c_int] + [ct.c_void_p]*4

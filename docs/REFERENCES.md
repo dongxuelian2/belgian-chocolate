@@ -89,3 +89,44 @@ most $2Q$. The section checks curvature and recovers the
 two fractions from a single projective point. The
 [product argument](../research/lem-ratio-product.md) for
 approximate rational ratios is separate.
+
+## Brouwer degree
+
+P. Benevieri, M. Furi, M. P. Pera and M. Spadini (2023).
+[An introduction to topological degree in Euclidean spaces](https://arxiv.org/abs/2304.06463v1).
+The [box argument](../research/lem-box-injection.md) uses the
+normalization and homotopy rules and the signed count at regular
+preimages in Theorems 3.9 and 3.15 of this version.
+
+## Additive characters of rational functions
+
+D. H. J. Polymath (2014).
+[New equidistribution estimates of Zhang type](https://arxiv.org/pdf/1402.0811v3).
+Algebra & Number Theory 8, 2067–2199.
+The [joint phase count](../research/lem-inverse-phase.md) uses
+Lemma 4.2 of this version, the Weil bound for a complete
+additive character sum of a rational function over a prime
+field. The nonconstant phases used there have a simple pole,
+excluding the exceptional form in (4.1) of that paper.
+
+## Schottky estimate
+
+Lars V. Ahlfors (1973, AMS reprint 2010).
+[Conformal Invariants. Topics in Geometric Function Theory](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Ahlfors-Conformal-Invariants.pdf#page=30).
+The [local injectivity estimate](../research/thm-complex-agreements.md)
+uses Theorem 1-13, inequality (1-26), on a tangent disk.
+For a holomorphic map omitting zero and one the upper bound
+for the logarithm of the modulus is
+$(7+\log^+|f(0)|)(1+|z|)/(1-|z|)$ in unit disk coordinates.
+
+## Marked bipartite planar maps
+
+J. Bouttier, P. Di Francesco and E. Guitter (2004).
+[Planar maps as labeled mobiles](https://arxiv.org/pdf/math/0405099v3#page=13),
+arXiv:math/0405099v3. Section 2, in particular the bijection
+of Sections 2.1–2.3 and the generating function (2.5) in
+Section 2.4. The [aggregate degree estimate](../research/thm-map-degree.md)
+uses their maps with a designated vertex and edge, giving
+weight $g_{2k}$ to a face of degree $2k$. The passage from
+marked covers to a pair of such maps and the exponential
+tilt on the long cycles are local arguments.

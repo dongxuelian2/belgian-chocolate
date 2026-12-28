@@ -93,10 +93,11 @@ The program does not read previous outputs or local search data.
 
 Run `.venv/bin/python run.py native` for a
 [cross-check](../scripts/check_native.py) of all output intervals
-on 66 trees through 512 vertices, plus two malformed inputs.
+on 66 trees through 512 vertices at each of the two height
+precisions, plus two malformed inputs.
 This is a regression test. The proof of the error bounds is
 independent of the sample. Set `CHOCOLATE_REFERENCE=1` for the
-`even` or `uniform` command to use binary128 refinement and
+`even`, `even-extension` or `uniform` command to use binary128 refinement and
 direct Arb evaluation of all pairs instead.
 
 ## Even winners through 4096
@@ -137,6 +138,74 @@ $g=\log(\alpha/\sqrt3)$. Start with the first 42 entries of
 [the earlier list](../scripts/split_chain.txt) at cap 86.
 The even and high odd comparisons each build and certify
 their own ordered list.
+
+## Even winners from 4098 through 8192
+
+With the same dependencies run
+`.venv/bin/python run.py even-extension`. The
+[comparison](../research/thm-even-extension.md) starts from the
+first 1860 earlier splits and the
+[new list](../scripts/even_extension.txt). It reconstructs all
+8054 prefixes, certifies the outside bound, checks conditional
+charges and compares all survivors. Allow several hours for
+this replay. The number of threads is set by `CHOCOLATE_WORKERS`.
+No files from the earlier runs are required.
+
+~~~text
+forced prefix 3990 166057344633 164719522539 1337822094
+closest gap 6876 26840 26842 119/179 73/128 (1274266872971867586, 1274266872971867587) (1274266872971840745, 1274266872971840746)
+nonnested steps 169 (6854, 3)
+integral reflections 2048 4095 74382
+turn words 4095 385 20264
+PASS unique even winners 4098 8192 2048
+~~~
+
+The height columns in `build/even-extension.tsv` use units
+of $10^{-18}$ in $g$. The first row contains all winning splits
+at 4098. Later rows specify changes relative to the previous row.
+
+## Arithmetic orbits
+
+Run `python run.py passports` with `python-flint`. The
+[checker](../scripts/check_passports.py) reads
+[finite-field seeds](../scripts/passport_seeds.txt) and verifies
+rational polynomial identities and the ordered real chambers for
+all trees with two through six leaves. The separate
+[permutation enumeration](../scripts/pole_degrees.py) supplies
+pole degrees and the two boundary counts. Combined with the
+explicit maps in the proof these exhaust all full solutions.
+Expect the five rows of
+[T-TREE-ORBITS](../research/thm-tree-orbits.md) followed by
+`PASS ordered tree orbits 1387 full 1388`. No Sage installation or
+previous height calculation is needed for replay.
+
+## The third derivative inequality
+
+Run `.venv/bin/python run.py turn-jet` with Python and
+python-flint. This independent interval calculation uses three
+parameters for the [turn bound](../research/lem-turn-jet.md).
+Every box is excluded by the height restriction or satisfies
+all four strict inequalities. The domain covers the full range
+from 6 through 6.8 regardless of tree size.
+
+~~~text
+PASS three-cut jet 215023 excluded 3880 depth 24
+~~~
+
+## Contact through six runs
+
+Run `.venv/bin/python run.py turn-flags` with the same dependencies
+as for the even winners. This [calculation](../scripts/check_turn_flags.py)
+certifies the reference trees of sizes 3990 and 8054, bounds
+the remaining gain over all refinements and encloses the
+[Taylor determinants](../research/lem-turn-flags.md) on four
+time intervals. It does not read any generated winner tables.
+
+~~~text
+PASS tighter ceiling 332979 further splits
+PASS turn flags 780 minors through six groups
+PASS opposite signs at seven groups
+~~~
 
 ## Reflection at every order
 

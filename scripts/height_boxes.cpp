@@ -11,7 +11,12 @@ namespace {
 using seed::Wide;
 using std::vector;
 constexpr long prec = 128;
-constexpr long position_unit = 100000000000L, height_unit = 10000000000000000L;
+constexpr long position_unit = 100000000000L;
+#ifdef CHOCOLATE_TIGHT_HEIGHT
+constexpr long height_unit = 1000000000000000000L;
+#else
+constexpr long height_unit = 10000000000000000L;
+#endif
 static_assert(sizeof(slong) >= 8);
 
 struct Ball {
@@ -81,7 +86,7 @@ int verify(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide logp
            const Wide *uu, const Wide *vv, int64_t *out) {
     vector<Ball> x(n), u(n), v(n), step(n), ju(n), jv(n), ba(n), bb(n);
     vector<Ball> num(n), den(n), last(n), adjacent(n);
-    Ball t, lp, tmp, h, six, eps, one, gap_min, radius, tolerance;
+    Ball t, lp, tmp, h, six, eps, one, gap_min, radius, tolerance, residual;
     arb_one(one);
     arb_set_ui(six, 6);
     arb_mul_2exp_si(eps, one, -58);
@@ -191,10 +196,14 @@ int verify(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide logp
         arb_log(tmp, tmp, prec);
         arb_addmul_si(tmp, lp, a[i], prec);
         CHECK(small(tmp, tolerance));
+        arb_abs(h, tmp);
+        arb_addmul_ui(residual, h, m[i], prec);
         arb_set(tmp, x[i]);
         if (i && i+1 < n) arb_add_error(tmp, radius);
         put_bounds(out+2*i, tmp, position_unit);
     }
+    if (height_unit > 10000000000000000L)
+        arb_mul_2exp_si(radius, residual, 5);
     arb_mul(tmp, t, radius, prec);
     arb_add_error(t, tmp);
     arb_div_ui(t, t, 3, prec);

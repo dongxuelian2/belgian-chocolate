@@ -87,6 +87,21 @@ constraints. By (1) this retains every qualifying tree, including
 every equality. Entries at the same count and score must all
 be retained in this step even though only one is needed in (2).
 
+The [sparse recurrence](../scripts/sparse_bounds.py) processes
+all singleton components first. Sort their charges in decreasing
+order, breaking ties arbitrarily. With no cross-component checks
+yet, the best sum for $n$ singletons is the sum of the first
+$n$ charges. These prefix sums replace all the initial rows
+of (2). To backtrack among the first $s$ singletons, discard the
+branch if $n>s$ or even this best sum is too small. Otherwise
+output the prefix. Every other choice has a unique last selected
+index $i$ with $n<i\le s$, counting from one. For each such
+index subtract its charge and recurse on $n-1$ out of the first
+$i-1$. The upper bound given by its charge plus the best sum for
+$n-1$ is nonincreasing in $i$, so one can stop on strict failure.
+This gives exactly the same possibilities before the global
+ancestor test.
+
 A lower bound from any legal tree of this size can serve as
 the cutoff. Decreasing it by $\epsilon>0$ keeps every tree
 within $\epsilon$ of the true optimum. Thus a strict comparison
