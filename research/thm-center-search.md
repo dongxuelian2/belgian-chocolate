@@ -1,13 +1,13 @@
 ---
 id: T-CENTER-SEARCH
 status: proved
-statement: "In exp(O(log⁵(m+1))) bit time one can list a single family of m-leaf trees containing every maximizer of the moved height for every real center −1<x<1, even every tree within m⁻⁴ of the maximum at some center. For a rational center, one listed height to p bits costs poly(m,p,input length) bit operations."
-requires: [T-CENTER-UNIFORM, L-INDEPENDENT-CHANGES, L-PATH-COUNT, L-CONSTRAINED-PROFILE, T-QUASI-SEARCH, L-INCLUSION, L-SPLIT-UPPER, L-TREE-GERMS, T-PROFILE, L-CYLINDER, L-HARMONIC-BITS, T-TREE-BITS, L-EVALUATE]
+statement: "In exp(O(log³(m+1))) bit time one can list a single family of m-leaf trees containing every maximizer of the moved height for every real center −1<x<1, even every tree within m⁻⁴ of the maximum at some center. For a rational center, one listed height to p bits costs poly(m,p,input length) bit operations."
+requires: [T-CENTER-UNIFORM, T-SPARSE-EXCHANGES, L-CONSTRAINED-PROFILE, T-QUASI-SEARCH, L-INCLUSION, L-SPLIT-UPPER, L-TREE-GERMS, T-PROFILE, L-CYLINDER, L-HARMONIC-BITS, T-TREE-BITS, L-EVALUATE]
 ---
 
 # A single short list for the entire segment of centers
 
-[Fixed orders](main-fixed-order.md) · [Structure](main-structure.md) · [T-CENTER-UNIFORM](thm-center-uniform.md) · [L-INDEPENDENT-CHANGES](lem-independent-changes.md) · [L-PATH-COUNT](lem-path-count.md) · [L-CONSTRAINED-PROFILE](lem-constrained-profile.md) · [T-QUASI-SEARCH](thm-quasi-search.md) · [L-INCLUSION](lem-inclusion-motion.md) · [L-SPLIT-UPPER](lem-split-upper.md) · [L-TREE-GERMS](lem-tree-germs.md) · [T-PROFILE](thm-profile-search.md) · [L-CYLINDER](lem-cylinder-grid.md) · [L-HARMONIC-BITS](lem-harmonic-bits.md) · [T-TREE-BITS](thm-tree-bits.md) · [L-EVALUATE](lem-harmonic-evaluation.md)
+[Fixed orders](main-fixed-order.md) · [Structure](main-structure.md) · [T-CENTER-UNIFORM](thm-center-uniform.md) · [T-SPARSE-EXCHANGES](thm-sparse-exchanges.md) · [L-CONSTRAINED-PROFILE](lem-constrained-profile.md) · [T-QUASI-SEARCH](thm-quasi-search.md) · [L-INCLUSION](lem-inclusion-motion.md) · [L-SPLIT-UPPER](lem-split-upper.md) · [L-TREE-GERMS](lem-tree-germs.md) · [T-PROFILE](thm-profile-search.md) · [L-CYLINDER](lem-cylinder-grid.md) · [L-HARMONIC-BITS](lem-harmonic-bits.md) · [T-TREE-BITS](thm-tree-bits.md) · [L-EVALUATE](lem-harmonic-evaluation.md)
 
 The original center is zero. The following search over
 the entire interval will let us compare the **functions**
@@ -85,13 +85,12 @@ Use exact count $m$ with no further clipping and retain
 all accepted paths for any tip and $b\ge l_m-v-\epsilon_0$.
 The list contains this entire band. Every listed tree has
 deficit at most $v+2^{-k}+\epsilon_0+2^{36}\cdot7\epsilon_0$,
-which is $O(m^{-4})$. Count the distinct trees exactly as
-in [T-QUASI-SEARCH](thm-quasi-search.md#the-actual-list-size).
-Indeed [the comparison of two pairs](lem-independent-changes.md#comparing-two-interaction-sums)
-is unchanged with $G=Y(x)$: the two mesh bounds and
-the same comparison (3) of that proof follow uniformly
-from T-CENTER-UNIFORM. The rest of [the path count](lem-path-count.md)
-uses just this bound on independent choices. Use
+which is $O(m^{-4})$. By
+[T-SPARSE-EXCHANGES](thm-sparse-exchanges.md) with $F=Y(x)$
+the number of distinct listed trees is
+$\exp(O(\log^3(m+1)))$, uniformly in the center. As in
+[T-QUASI-SEARCH](thm-quasi-search.md#printing-with-no-duplicate-trees)
+use
 [required or forbidden vertices](lem-constrained-profile.md)
 to enumerate the distinct trees, since only the top score
 in the outside test has changed.
@@ -106,9 +105,10 @@ in the statement now follow by the triangle inequality:
 any tree within $m^{-4}$ at any center is within $v$ at
 a grid point. The grid size is polynomial in $m$. Taking
 the union and removing duplicates still takes
-$\exp(O(\log^5(m+1)))$ bit operations. One can instead
+$\exp(O(\log^3(m+1)))$ bit operations. One can instead
 stream with duplicate tests by rerunning the earlier lists,
-using polynomial working space.
+using polynomial working space and $\exp(O(\log^4(m+1)))$
+bit operations by the recursive version of T-QUASI-SEARCH.
 
 ## Individual heights at high precision
 

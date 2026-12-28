@@ -117,10 +117,14 @@ analytic proofs independent of the finite certificates.
    [rank bound](../research/lem-prefix-rank.md) and
    [constrained profile searches](../research/thm-prefix-search.md)
    for an alternative list proof. The quasipolynomial bound
-   below uses [independent changes](../research/lem-independent-changes.md),
-   [counting leaf lists](../research/lem-path-count.md) and
+   below uses [simultaneous exchanges](../research/thm-sparse-exchanges.md),
+   [coding count differences](../research/lem-count-entropy.md) and
    [removing duplicate paths](../research/thm-quasi-search.md).
    It does not need the price or spectral estimates.
+   The [space bound](../research/thm-space-search.md) uses a
+   [recursive search](../research/thm-cut-search.md) with
+   [band counts](../research/lem-band-counts.md) at increasing
+   resolution, separately from the harmonic profiles.
 3. For uniqueness start with the [price list](../research/thm-many-unique.md).
    The [short-window count](../research/thm-window-orders.md) gives
    the intermediate exponent $11/15-\eta$. The strongest count
@@ -131,7 +135,11 @@ analytic proofs independent of the finite certificates.
    In [T-PERIODIC-ORDERS](../research/thm-periodic-orders.md)
    check the error at $Q=\lfloor M^{1/8}\log^{-4}(2M)\rfloor$
    against the spacing $Q^{-2}$. The algorithm from the first
-   step is unchanged.
+   step is unchanged. A [short interval calculation](../research/thm-short-orders.md)
+   gives the same density in every interval of length at least
+   $M^{7/8}$ by using ratios of derivatives at its middle.
+   The [row price](../research/lem-row-price.md) gives a separate
+   [test of both incident positions](../research/thm-stable-arms.md).
    A [positive proportion of sizes](../research/thm-skipped-orders.md)
    is missed even allowing a small error. Missing a price does
    not imply multiple winners. Check [local inclusion](../research/thm-local-order.md),
@@ -142,11 +150,14 @@ analytic proofs independent of the finite certificates.
 ## Open question · Printing the exact winning tree
 
 The [exact selector](../research/thm-bit-selector.md)
-takes $\exp(O(\log^5(n+1)))$ bit operations for a single
+takes $\exp(O(\log^3(n+1)))$ bit operations for a single
 isolated real solution representing all outputs. To print the tree
-as ordinary bits the same work suffices up to $O(\log^5(n+1))$
+as ordinary bits the same work suffices up to $O(\log^3(n+1))$
 nonadaptive integer signs. Their bit cost still leaves a general
 bound of $2^{O(n)}$ in polynomial working space.
+The [count of candidates](../research/thm-sparse-exchanges.md)
+uses at most $\log_2 m$ points per tree to meet every grid
+interval with the specified pair of large local gains.
 
 Read [the separation estimate](../research/lem-tree-separation.md)
 and [the comparison circuits](../research/thm-tree-circuits.md).
@@ -155,32 +166,93 @@ left after screening. The [interval certificates](../research/thm-center-interva
 cover $(-1,1)$ outside a union of intervals of arbitrarily
 small total length. The case of the prescribed
 center remains unresolved even for a single exchange of splits.
+For each sufficiently large $m$ there are actual
+[ties for first place](../research/thm-center-spacing.md)
+on both sides of zero at distances $O(m^{-2/3})$.
 
 For a sufficient separation target, consider just the list from
 [T-QUASI-SEARCH](../research/thm-quasi-search.md) at $E=O(m^{-4})$.
 A certified bound $|G(P)-G(Q)|\ge 2^{-b(m)}$ whenever two listed
 values differ, with computable $b(m)=2^{o(m)}$ obtainable in
 subexponential time, would suffice by [tree evaluation](../research/thm-tree-bits.md).
-Control of the conditioning of each tree's system alone does not
-give this pairwise bound.
+The [logarithmic equations](../research/thm-log-inverse.md)
+have inverse norm $O(m)$ on the mesh family by the
+[inverse formula](../research/lem-contour-inverse.md) and
+[mark separation](../research/lem-mesh-marks.md). Control of
+each system alone does not give this pairwise bound.
 
 ## Open question · Uniqueness at a prescribed even cap
 
-The [consecutive certificates](../research/thm-even-range.md)
-now reach 4096. The next even cap is 4098. To extend this check
+The [consecutive certificates](../research/thm-even-extension.md)
+now reach 8192. The next even cap is 8194. To extend this check
 use the [conditional charges](../research/lem-conditional-charges.md)
 and recheck the upper bound for every split outside the list.
 The closest comparison in the range from 88 to 4096 exchanges
-$15/56$ and $76/87$ at 3152.
+$15/56$ and $76/87$ at 3152. From 4098 through 8192 the
+closest pair exchanges $119/179$ and $73/128$ at 6876.
 At every cap $2m\ge4096$ keep the
 [compulsory prefix](../research/lem-forced-prefix.md) of 1860 splits.
-It applies even at sizes skipped by pricing.
+The [larger prefix](../research/thm-even-extension.md#a-common-part-at-all-larger-sizes)
+of 3990 splits applies from cap 8192 onward. Both apply even
+at sizes skipped by pricing.
 At [every even cap](../research/thm-sorted-halves.md), a
 winner is determined by the multiset of distances of its
 splits from the midpoint. Ties with the same multiset,
 including any purely reflected exchange, are excluded.
 
+For any surviving pair with $r$ sign runs the
+[controller comparison](../research/thm-controller-crossings.md)
+gives at most $r-2$ positive agreements with multiplicities.
+This number also bounds a [joint count](../research/thm-overlap-zeros.md)
+including stationary common marks between opposite runs.
+For large $m$ it includes additional nonreal equalities of
+the rational maps [outside a thin tube](../research/thm-complex-agreements.md).
+With three runs a hypothetical contact at zero has
+[order at most two](../research/thm-three-runs.md).
+Through six runs its [order is at most $r-1$](../research/thm-run-jets.md).
+At equality in this last bound a small negative shift selects the
+leftmost run and a small positive shift the rightmost run, within
+the pair. A strict order of the controllers is compatible with
+the two free gains.
+
+The [arithmetic comparison](../research/thm-passport-separation.md)
+bounds the required precision by the two multiplicity lists.
+At degree $d$ the parameter $4\delta^2-2$ has no denominator
+prime $\ge d$. A [prime test](../research/thm-prime-test.md)
+can exclude a proposed tie, but one must include the possible
+three-value maps in the exceptional reductions. The degree
+and denominator bounds alone allow common factors.
+The [pole count](../research/thm-pole-degree.md) is the sharper
+degree test. Through six leaves the [grouped coefficients](../research/thm-tree-orbits.md)
+are generated by the parameter. One must still distinguish
+different conjugate roots when several ordered words have
+the same passport.
+
+For fixed $r$ and large $m$ the
+[Taylor coefficients of a controller](../research/thm-controller-gap.md)
+through degree $r-2$ at one separate ties by a power of $m$.
+The [height jet bound](../research/thm-height-jet-gap.md)
+for $r\le6$ also controls almost equal lower derivatives.
+The [central inverse sheet](../research/lem-central-sheet.md)
+gives a different bound for
+[unrestricted run count](../research/thm-rival-contact.md).
+For a pair in the $m^{-3}$ neighborhood at zero, at large
+sizes, the contact bound and even the number of intersections
+throughout a fixed neighborhood of the real interval are
+$O(r^2\log^2(2r))$. An isolated crossing at zero is compatible
+with all these conclusions.
+For pairs differing by $h$ exchanges, the
+[log root displacements](../research/thm-rival-gaps.md)
+at the two extremal gaps are of magnitude at least
+$c h^{7/6}m^{-19/6}$. These estimates allow equality
+of the heights themselves.
+
 For large $m$ consider two trees with $G\ge G_m-m^{-3}$.
+[Restoring both counts](../research/lem-remote-repair.md)
+on common branches shows that if $h=1$, the two parent
+midpoints must be at least $c m^{-2/3}$ apart.
+At general $h$ the [branch comparisons](../research/thm-rival-fans.md)
+also give [bounds on changes near 0 and 1](../research/lem-end-crowding.md).
 [Incident order](../research/thm-incident-order.md) rules out
 opposite changes with a shared endpoint of the parent intervals.
 [Mirror order](../research/thm-mirror-order.md) forces each reflected

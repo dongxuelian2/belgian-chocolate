@@ -105,6 +105,24 @@ is the unique maximizer. Each intervening odd cap and cap
 4097 have the same threshold as the preceding even cap by
 [the high-order plateau](thm-high-ties.md).
 
+## Orders 4098 through 8193
+
+The [next comparison](thm-even-extension.md) proves uniqueness
+at each even cap in this range. The
+[new file](../docs/RUNNING.md#even-winners-from-4098-through-8192)
+uses units of $10^{-18}$ in $g$. The same substitution gives
+
+| Cap | Strict lower bound | Strict upper bound |
+|---:|---:|---:|
+| 4098 | 0.987203166335005528 | 0.987203166335005529 |
+| 5120 | 0.987209807732493243 | 0.987209807732493244 |
+| 6144 | 0.987214277597670958 | 0.987214277597670959 |
+| 6876 | 0.987216660157810142 | 0.987216660157810143 |
+| 8192 | 0.987219900487231370 | 0.987219900487231371 |
+
+Each odd cap in the range has the preceding even threshold by
+[the same plateau](thm-high-ties.md).
+
 ## Arbitrary orders
 
 For any $n\ge8$, set $m=\lfloor n/2\rfloor$. The

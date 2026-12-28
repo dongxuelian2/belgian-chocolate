@@ -26,13 +26,17 @@ The [eventual plateau](thm-odd-plateau.md) and its
 [equality cases](thm-odd-equality.md) also have independent
 analytic proofs.
 
-Uniqueness of the ordered winner holds [through 4096](thm-even-range.md)
+Uniqueness of the ordered winner holds [through 8192](thm-even-extension.md)
 and, for every $\eta>0$, at [a further $\Omega_\eta(M^{3/4-\eta})$ sizes](thm-periodic-orders.md)
 $m$ in every sufficiently large interval $[M,2M]$.
+The same algorithm finds $\Omega_\eta(HM^{-1/4-\eta})$
+in [every subinterval](thm-short-orders.md) of length $H\ge M^{7/8}$.
 Every size reached by a maximizing price for squared height
 has [a single winner with a gap](lem-price-gap.md). A
 [positive proportion](thm-skipped-orders.md) of sizes is
-missed by all such prices.
+missed by all such prices. At [cap 6876](calc-pricing-6876.md)
+the intersection and union of the top two trees certify this
+failure for the unique winner.
 At large sizes all possible disagreements lie on the same
 [limiting split boundary](thm-split-threshold.md). It depends
 on the ratio of the parent denominators as well as the location
@@ -77,7 +81,10 @@ omissions](lem-conditional-charges.md) extends the comparison
 [through 4096](thm-even-range.md), including 112 steps where
 the new winner drops at least one previous split. A
 [fixed set of 1860 splits](lem-forced-prefix.md) occurs in
-every winning tree from cap 4096 onward.
+every winning tree from cap 4096 onward. An
+[adaptive choice of omissions](thm-even-extension.md)
+extends uniqueness through 8192 and gives a common prefix
+of 3990 splits for that cap and all larger even caps.
 This includes a reference tree on which the
 [range of possible tips](lem-tip-span.md) and the
 [payoff on a reflected slit](lem-reflected-bank.md)
@@ -176,6 +183,9 @@ For uniqueness beyond the table, there are four further routes.
   [first three moments](lem-periodic-moments.md) give a
   [common nonlinear correction](thm-periodic-wall.md).
   Its curvature controls [simultaneous transitions](lem-curved-clocks.md).
+  A [local count of rational approximations](lem-local-ratios.md)
+  gives a [shorter time interval](lem-short-clocks.md) for
+  the same density estimate.
   The [paired rounding calculation](lem-paired-walls.md)
   also gives the [lower bound on skipped sizes](thm-skipped-orders.md).
   A separate [comparison on a common local grid](lem-aligned-rows.md)
@@ -208,6 +218,14 @@ For uniqueness beyond the table, there are four further routes.
   Equivalently the [turn words](lem-turn-words.md) are closed
   under replacing $1$ by $0$, deleting $0$ and replacing
   $010$ by $11$. The side trees are nested in both orientations.
+  Pricing each row by [its insertion at zero](lem-row-price.md)
+  gives a [quadratic rounding test](thm-row-rounding.md).
+  Joint distribution of [the phase and the modular inverse](lem-inverse-phase.md)
+  fixes [both terminal positions](thm-stable-arms.md) outside
+  a vanishing fraction of vertices in a denominator band.
+  On a thinner strip the [individual tests](lem-many-trials.md)
+  give [a smaller price defect](thm-trial-price.md) and a
+  lower bound on the number of closely competing trees.
 - [Move the center](lem-tree-germs.md). A permutation
   argument and [separation of jets](lem-jet-separation.md)
   control the [exceptional set](thm-center-exceptions.md).
@@ -215,9 +233,52 @@ For uniqueness beyond the table, there are four further routes.
   [uniform estimates](thm-center-uniform.md) give a
   [common list](thm-center-search.md) and
   [interval certificates](thm-center-intervals.md).
+  Uniform [terminal gain estimates](lem-moving-arms.md)
+  show that every center interval of length
+  $C m^{-2/3}$ [contains a tie for first](thm-center-spacing.md)
+  for each sufficiently large $m$.
   If one difference is entirely to the right of the other,
   there is [at most one crossing](thm-one-crossing.md)
   with [a quantitative slope bound](lem-crossing-gap.md).
+  At the original center, [ordered groups of openings](lem-group-openings.md)
+  and [injectivity on closed boxes](lem-box-injection.md) give
+  [at most $r-2$ controller agreements](thm-controller-crossings.md)
+  for a tie with $r$ sign runs. The [common signs](lem-coherent-signs.md)
+  also constrain [root movements](thm-joint-signs.md).
+  A [common domain](lem-overlap-measure.md) gives a joint
+  [zero count](thm-overlap-zeros.md). For large near winners
+  [local counts](lem-rival-windows.md) and [displacement estimates](lem-overlap-shift.md)
+  bring [complex agreements](thm-complex-agreements.md)
+  outside a shrinking neighborhood into the same bound.
+  At three runs a
+  [turn derivative inequality](lem-turn-jet.md) gives
+  [contact of order at most two](thm-three-runs.md).
+  Starting from the compulsory prefix of 3990 splits,
+  [Taylor determinants at the turn](lem-turn-flags.md)
+  give [signed contact of order at most $r-1$](thm-run-jets.md)
+  through six runs. For arbitrary $r$, each of the first five
+  matching height derivatives [reduces the controller count](thm-mixed-crossings.md)
+  up to the radial turn. The determinant itself
+  [changes sign at seven groups](fail-seven-minor.md).
+  An independent argument applies to **arbitrarily many runs**.
+  Normalize the [exterior logarithm](lem-exterior-ratio.md),
+  [transport a contour](lem-height-flow.md) and continue the
+  jump along the [central sheet](lem-central-sheet.md).
+  The resulting [intersection bound](thm-run-contact.md) uses
+  the pole order at $-1$. It gives
+  [$O(r^2\log^2(2r))$ intersections](thm-rival-contact.md)
+  with multiplicity over the full range of centers for any
+  pair of contenders at zero at large sizes.
+- For two rows within $m^{-3}$ of the optimal squared height and
+  $h$ exclusive splits each, [restore the counts](lem-remote-repair.md)
+  on common terminal branches. This bounds the interaction between
+  opposite signs. [Joint branch comparisons](thm-rival-fans.md)
+  then [limit crowding at the ends](lem-end-crowding.md).
+  A [quantitative inverse bound](lem-run-inverse.md) separates
+  the log height and [controller Taylor data](thm-controller-gap.md)
+  by $c^r h^{(r+5)/6}m^{-(7r+5)/6}$ in maximum norm. For $r\le6$
+  the [height derivatives](thm-height-jet-gap.md) through
+  order $r-1$ satisfy the same bound.
 - At the original center use the [mixed derivative](lem-turn-monge.md)
   to [exchange four groups](thm-four-blocks.md). The balanced
   alternating pattern there is impossible even for
@@ -231,13 +292,39 @@ For uniqueness beyond the table, there are four further routes.
   the sorted lists are coordinatewise ordered.
   At the two extremal gaps the
   [common marked roots](thm-cyclic-marks.md) move in opposite
-  directions. At an exterior extremum the comparison orders the
+  directions, with [log displacement](thm-rival-gaps.md)
+  at least a constant times $h^{7/6}m^{-19/6}$ at large sizes.
+  At an exterior extremum the comparison orders the
   gains at every positive argument. The [ratio of two opening
   derivatives](thm-global-crossing.md) extends the single crossing
   to the entire center interval for ordered winners, including
   interlaced changes. The stronger
   [quasipolynomial bound on all ties](thm-quasi-search.md)
-  follows from a [separate interaction comparison](lem-independent-changes.md).
+  uses [counts near each cut](lem-cut-counts.md) to transfer
+  [exchanges between different rows](thm-sparse-exchanges.md).
+  Coding the [count differences](lem-count-entropy.md) after
+  simultaneous exchanges bounds the logarithm of the number
+  within $E=o(m^{-2})$ by $O(\log^3(m+1)+(m^4E)^{1/3})$.
+
+- At the original center a common height requires a common
+  factor of the [passport products](lem-passport-degree.md),
+  or a repeated factor within one product. Their roots satisfy
+  [denominator restrictions](thm-height-denominators.md) and
+  an [explicit norm comparison](thm-passport-separation.md).
+  A [residue test](thm-prime-test.md) accounts also for
+  degenerations at primes above the degree. Above twice the
+  degree the fields of all the marks are [tamely ramified](thm-tame-inertia.md).
+  A [count of the missing conjugates](thm-orbit-count.md)
+  limits the degree of any common value. Counting [boundary zeros](thm-boundary-count.md)
+  makes it possible to [exhaust all complex solutions](thm-tree-orbits.md)
+  for the tree passports through six leaves. All 1388 parameters
+  are distinct, and each generates the grouped coefficients.
+  At seven leaves [two different passports](fail-seven-passports.md)
+  already share a parameter outside the ordered chambers.
+  At unbounded degrees even a single passport can have
+  [many solutions with one height](fail-passport-injectivity.md).
+  A [test on pairs of permutation triples](thm-primitive-count.md)
+  removes those examples while retaining all ordered trees.
 
 ## Obstructions
 
@@ -249,7 +336,7 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-Beyond 4096, at a skipped size, can the single crossing for two ordered
+Beyond 8192, at a skipped size, can the single crossing for two ordered
 lists occur **at zero** for two winners? Even one exchange of
 splits incomparable by the reflection rules gives this question.
 At large sizes both splits must be in the same shrinking band

@@ -110,7 +110,7 @@ int verify_fast(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide
             y.jv -= v * (e * m[i]);
         }
     }
-    Ball x, u, v, ju, jv, ba, bb, r, aux, pos, neg, ratio;
+    Ball x, u, v, ju, jv, ba, bb, r, aux, pos, neg, ratio, residual;
     for (int i = 0; i < n; ++i) {
         const auto &z = p[i];
         set(x, z.x, X);
@@ -155,9 +155,13 @@ int verify_fast(int n, const int *c, const int *m, const Wide *xx, Wide tt, Wide
         arb_add_error_2exp_si(tmp, -107);
         arb_addmul_si(tmp, lp, z.a, prec);
         CHECK(small(tmp, tolerance));
+        arb_abs(aux, tmp);
+        arb_addmul_ui(residual, aux, m[i], prec);
         if (i && i + 1 < n) arb_add_error(x, radius);
         put_bounds(out + 2 * i, x, position_unit);
     }
+    if (height_unit > 10000000000000000L)
+        arb_mul_2exp_si(radius, residual, 5);
     arb_mul(tmp, t, radius, prec);
     arb_add_error(t, tmp);
     arb_div_ui(t, t, 3, prec);
